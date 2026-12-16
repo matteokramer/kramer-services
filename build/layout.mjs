@@ -1,0 +1,198 @@
+// Shared layout: <head>, header, footer, structured data, image helper.
+import fs from 'node:fs';
+import path from 'node:path';
+import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, INSTAGRAM, AREA, LEGAL } from './config.mjs';
+import { IMAGES } from './images.mjs';
+
+export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const RATIO = r => { const [a, b] = r.split(':').map(Number); return [a, b]; };
+
+// <img> if the file exists in /images, otherwise a neutral placeholder of the right shape.
+export function img(name, { eager = false, cls = '', sizes = '100vw', alt } = {}) {
+  const meta = IMAGES[name];
+  if (!meta) throw new Error('Unknown image ' + name);
+  const [w, h] = meta.size.split('x').map(s => parseInt(s, 10));
+  const a = alt ?? (meta.decorative ? '' : meta.alt);
+  for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
+    const f = path.join(ROOT, 'images', `${name}.${ext}`);
+    if (fs.existsSync(f)) {
+      return `<img src="/images/${name}.${ext}" width="${w}" height="${h}" alt="${esc(a)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''} sizes="${sizes}">`;
+    }
+  }
+  const [rw, rh] = RATIO(meta.ratio);
+  const label = process.env.KS_DEV ? ` data-label="${name}"` : '';
+  return `<span class="ph${cls ? ' ' + cls : ''}" style="aspect-ratio:${rw}/${rh}" role="${a ? 'img' : 'presentation'}"${a ? ` aria-label="${esc(a)}"` : ''}${label}></span>`;
+}
+
+export const NAV = [
+  ['instagram', 'Instagram', '/instagram/'],
+  ['site', 'Site internet', '/site-internet/'],
+  ['maps', 'Google Maps', '/google-maps/'],
+  ['tarifs', 'Tarifs', '/tarifs/'],
+  ['realisations', 'Réalisations', '/realisations/'],
+  ['a-propos', 'À propos', '/a-propos/'],
+];
+
+export const ORG = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': SITE + '/#business',
+  name: NAME,
+  url: SITE + '/',
+  logo: SITE + '/favicon.svg',
+  image: SITE + '/og-image.png',
+  description: 'Création et gestion de comptes Instagram, sites internet vitrines et fiches Google Maps pour les commerces de proximité à Paris.',
+  founder: { '@type': 'Person', name: LEGAL.owner },
+  areaServed: [{ '@type': 'City', name: 'Paris' }, { '@type': 'AdministrativeArea', name: 'Hauts-de-Seine' }, { '@type': 'AdministrativeArea', name: 'Seine-Saint-Denis' }, { '@type': 'AdministrativeArea', name: 'Val-de-Marne' }],
+  address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75005', addressCountry: 'FR' },
+  priceRange: '€€',
+  knowsLanguage: ['fr', 'en'],
+  ...(PHONE ? { telephone: PHONE } : {}),
+  ...(INSTAGRAM ? { sameAs: ['https://www.instagram.com/' + INSTAGRAM + '/'] } : {}),
+};
+
+export function page({ path: p, title, description, current = '', body, jsonld = [], crumbs = null, noindex = false, ogType = 'website' }) {
+  const url = SITE + p;
+  const ld = [...jsonld];
+  if (crumbs) ld.push({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [['Accueil', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + href })),
+  });
+  const navLinks = NAV.map(([id, label, href]) => `<a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#F5EFE4">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kramer Services — Instagram, site internet et Google Maps pour les commerces de Paris">
+<meta name="twitter:card" content="summary_large_image">
+${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kramer Services, accueil">Kramer <i>Services</i> <small>Paris</small></a>
+    <nav class="nav" aria-label="Navigation principale">${navLinks}<a class="btn small" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a></nav>
+    <details class="menu"><summary>Menu</summary><div class="menu-panel">${navLinks}<a class="btn small" href="/contact/">Prendre rendez-vous →</a></div></details>
+  </div>
+</header>
+<main id="contenu">
+${crumbs ? '' : ''}${body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/">Kramer <i>Services</i></a>
+        <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. ${AREA}.</p>
+        <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE.replace(/^\+33/, '0').replace(/(\d)(?=(\d{2})+$)/g, '$1 ')}</a>` : ''}</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="/instagram/">Gestion Instagram</a></li>
+        <li><a href="/site-internet/">Site internet vitrine</a></li>
+        <li><a href="/google-maps/">Fiche Google Maps</a></li>
+        <li><a href="/tarifs/">Tarifs</a></li>
+      </ul></div>
+      <div><h4>Pour qui</h4><ul>
+        <li><a href="/pour/restaurants-et-cafes/">Restaurants et cafés</a></li>
+        <li><a href="/pour/boutiques-et-createurs/">Boutiques et créateurs</a></li>
+        <li><a href="/pour/beaute-et-bien-etre/">Beauté et bien-être</a></li>
+        <li><a href="/pour/artisans-et-commerces-de-quartier/">Artisans et commerces</a></li>
+      </ul></div>
+      <div><h4>Kramer Services</h4><ul>
+        <li><a href="/realisations/">Réalisations</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li><a href="/journal/">Journal</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        ${INSTAGRAM ? `<li><a href="https://www.instagram.com/${INSTAGRAM}/" rel="me">Instagram</a></li>` : ''}
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© ${YEAR} ${NAME} · ${LEGAL.owner}, ${LEGAL.form}</span>
+      <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · Sans cookies</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var E='${EMAIL_USER}'+'@'+'${EMAIL_DOMAIN.split('.')[0]}'+'.'+'${EMAIL_DOMAIN.split('.').slice(1).join('.')}';
+  document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+E;if(!a.children.length)a.textContent=E;});document.querySelectorAll('[data-mail-text]').forEach(function(t){t.textContent=E;});
+  var f=document.getElementById('demande');
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();
+    var v=function(n){var el=f.elements[n];return el?el.value.trim():'';};
+    var s=[].slice.call(f.querySelectorAll('input[type=checkbox]:checked')).map(function(i){return '- '+i.value;});
+    var b='Bonjour,\\n\\n'+(s.length?'Je suis intéressé(e) par :\\n'+s.join('\\n')+'\\n\\n':'')+(v('message')?v('message')+'\\n\\n':'')+
+      'Nom : '+v('nom')+'\\nCommerce : '+v('commerce')+'\\nAdresse / arrondissement : '+v('quartier')+'\\nTéléphone : '+v('tel')+'\\n\\nMerci,\\n'+v('nom');
+    location.href='mailto:'+E+'?subject='+encodeURIComponent('Demande de rendez-vous'+(v('commerce')?' — '+v('commerce'):''))+'&body='+encodeURIComponent(b);
+  });
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
+  else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+// ---------- Reusable blocks ----------
+export const crumbsHtml = list => `<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a>${list.map(([n, h], i) => i === list.length - 1 ? `<span>/</span>${n}` : `<span>/</span><a href="${h}">${n}</a>`).join('')}</nav>`;
+
+export const phero = ({ crumbs, kicker, h1, lede, extra = '' }) => `<section class="phero"><div class="wrap">
+  ${crumbs ? crumbsHtml(crumbs) : ''}
+  ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
+  <h1>${h1}</h1>
+  ${lede ? `<p class="lede">${lede}</p>` : ''}
+  ${extra}
+</div></section>`;
+
+export const faqHtml = items => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>`;
+export const faqLd = items => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
+});
+
+export const ticks = items => `<ul class="ticks">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+
+export const ctaBand = (h = 'Parlons de <span class="accent">votre</span> commerce.', p = 'Un premier rendez-vous de vingt minutes, chez vous, sans engagement. Vous repartez avec trois idées concrètes, que vous travailliez avec moi ou non.') =>
+  `<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="cta-band rv">
+  <div><h2>${h}</h2><p>${p}</p></div>
+  <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir les tarifs</a></div>
+</div></div></section>`;
+
+export const phone = (opts = {}) => {
+  const grid = Array.from({ length: 9 }, (_, i) => img('feed-0' + (i + 1), { sizes: '110px' })).join('');
+  return `<div class="phone-wrap" aria-label="Exemple de compte Instagram pour une boulangerie" role="img">
+  <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+    <div class="ig-top"><div class="ig-avatar">${img('feed-avatar', { sizes: '60px' })}</div>
+      <div class="ig-stats"><span><b>148</b>publications</span><span><b>2 431</b>abonnés</span><span><b>312</b>suivi(e)s</span></div></div>
+    <div class="ig-bio"><b>Maison Lune · Boulangerie</b><br>Levain, viennoiseries &amp; tartes du jour<br>📍 Paris 11e · 7h–20h, fermé lundi<br><span style="color:#2a4f8f">Commandes pour le week-end ↓</span></div>
+    <div class="ig-hl"><span>Le pain</span><span>Tartes</span><span>Horaires</span><span>Avis</span></div>
+    <div class="ig-grid">${grid}</div>
+  </div></div>
+  ${opts.tags === false ? '' : `<div class="phone-tag r"><b>Exemple</b>compte imaginé pour<br>une boulangerie du 11e</div><div class="phone-tag"><b>9</b>photos prêtes pour le lancement</div>`}
+</div>`;
+};

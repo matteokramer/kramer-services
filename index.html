@@ -2,113 +2,204 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kramer Services · Instagram et site web pour les commerces de Paris</title>
-<meta name="description" content="Kramer Services crée et anime le compte Instagram et le site web des petits commerces parisiens : cafés, restaurants, salons, boutiques, artisans. Ouverture janvier 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram, site et Google Maps pour commerces · Paris</title>
+<meta name="description" content="Instagram, site vitrine et fiche Google Maps pour les commerces de quartier à Paris. Prix affichés dès 190 €, sans engagement, tout vous appartient.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kramer.services/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
-<meta name="theme-color" content="#FF5A1F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#F5EFE4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kramer Services">
-<meta property="og:description" content="Instagram et site web pour les commerces de Paris.">
-<meta property="og:url" content="https://kramer.services/">
+<meta property="og:site_name" content="Kramer Services">
 <meta property="og:locale" content="fr_FR">
-<!-- TODO: og:image (1200x630, wordmark on white) once the identity is final -->
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"ProfessionalService",
-  "@id":"https://kramer.services/#business",
-  "name":"Kramer Services",
-  "url":"https://kramer.services/",
-  "description":"Création et gestion de comptes Instagram et de sites web pour les petits commerces à Paris.",
-  "areaServed":{"@type":"City","name":"Paris"},
-  "founder":{"@type":"Person","name":"Matteo Kramer"},
-  "knowsLanguage":["fr","en"]
-}
-</script>
+<meta property="og:title" content="Instagram, site et Google Maps pour commerces · Paris">
+<meta property="og:description" content="Instagram, site vitrine et fiche Google Maps pour les commerces de quartier à Paris. Prix affichés dès 190 €, sans engagement, tout vous appartient.">
+<meta property="og:url" content="https://kramer.services/">
+<meta property="og:image" content="https://kramer.services/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kramer Services — Instagram, site internet et Google Maps pour les commerces de Paris">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://kramer.services/#business","name":"Kramer Services","url":"https://kramer.services/","logo":"https://kramer.services/favicon.svg","image":"https://kramer.services/og-image.png","description":"Création et gestion de comptes Instagram, sites internet vitrines et fiches Google Maps pour les commerces de proximité à Paris.","founder":{"@type":"Person","name":"Matteo Kramer"},"areaServed":[{"@type":"City","name":"Paris"},{"@type":"AdministrativeArea","name":"Hauts-de-Seine"},{"@type":"AdministrativeArea","name":"Seine-Saint-Denis"},{"@type":"AdministrativeArea","name":"Val-de-Marne"}],"address":{"@type":"PostalAddress","addressLocality":"Paris","postalCode":"75005","addressCountry":"FR"},"priceRange":"€€","knowsLanguage":["fr","en"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://kramer.services/#website","name":"Kramer Services","url":"https://kramer.services/","inLanguage":"fr-FR","publisher":{"@id":"https://kramer.services/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien coûte une présence en ligne complète ?","acceptedAnswer":{"@type":"Answer","text":"Pour démarrer, comptez 1 390 € pour le Pack Lancement (fiche Google Maps, mise en place Instagram et site internet), payé une fois. Ensuite, la gestion Instagram démarre à 290 € par mois, uniquement si vous le souhaitez. Tous les prix sont publiés sur la page Tarifs."}},{"@type":"Question","name":"Est-ce que je suis engagé sur douze mois ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les formules mensuelles se résilient chaque mois, sans frais ni préavis compliqué. Je préfère que vous restiez parce que ça marche."}},{"@type":"Question","name":"À qui appartiennent le site, le compte Instagram et la fiche Google ?","acceptedAnswer":{"@type":"Answer","text":"À vous, entièrement. Le nom de domaine est à votre nom, vous êtes propriétaire du compte Instagram et de la fiche Google, et vous gardez tout si nous arrêtons de travailler ensemble. C'est la différence avec les sites loués à l'abonnement."}},{"@type":"Question","name":"Je n'ai pas de photos, est-ce un problème ?","acceptedAnswer":{"@type":"Answer","text":"Non, je m'en occupe. Je viens les faire chez vous, à la lumière du jour, pendant un moment calme. Les formules Instagram Plus incluent une séance photo chaque mois."}},{"@type":"Question","name":"En combien de temps est-ce en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Une fiche Google Maps est prête en quelques jours (la validation par Google peut prendre jusqu'à deux semaines). Un compte Instagram remis à neuf, une à deux semaines. Un site vitrine, deux à trois semaines après la séance photo."}},{"@type":"Question","name":"Vous travaillez dans quels quartiers ?","acceptedAnswer":{"@type":"Answer","text":"Dans tout Paris et la petite couronne. Je me déplace chez vous pour le premier rendez-vous et pour les photos."}}]}</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kramer Services, accueil">Kramer <i>Services</i> <small>Paris</small></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="/instagram/">Instagram</a><a href="/site-internet/">Site internet</a><a href="/google-maps/">Google Maps</a><a href="/tarifs/">Tarifs</a><a href="/realisations/">Réalisations</a><a href="/a-propos/">À propos</a><a class="btn small" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a></nav>
+    <details class="menu"><summary>Menu</summary><div class="menu-panel"><a href="/instagram/">Instagram</a><a href="/site-internet/">Site internet</a><a href="/google-maps/">Google Maps</a><a href="/tarifs/">Tarifs</a><a href="/realisations/">Réalisations</a><a href="/a-propos/">À propos</a><a class="btn small" href="/contact/">Prendre rendez-vous →</a></div></details>
+  </div>
+</header>
+<main id="contenu">
 
-<div class="chrome ct">
-  <span><a href="/">Kramer Services</a></span>
-  <span><span class="hsm">Paris · </span><a href="#contact">Contact</a></span>
-</div>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Instagram · Site internet · Google Maps</p>
+    <h1>Votre commerce, <span class="accent">aussi beau</span> en ligne que dans la rue.</h1>
+    <p class="lede">Kramer Services crée et fait vivre l'Instagram, le site internet et la fiche Google Maps des commerces de quartier à Paris. Des prix affichés, sans engagement, et tout reste à vous.</p>
+    <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir la carte des prix</a></div>
+    <p class="hero-note">Premier rendez-vous gratuit, chez vous, en vingt minutes.</p>
+  </div>
+  <div class="rv"><div class="phone-wrap" aria-label="Exemple de compte Instagram pour une boulangerie" role="img">
+  <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+    <div class="ig-top"><div class="ig-avatar"><span class="ph" style="aspect-ratio:1/1" role="presentation"></span></div>
+      <div class="ig-stats"><span><b>148</b>publications</span><span><b>2 431</b>abonnés</span><span><b>312</b>suivi(e)s</span></div></div>
+    <div class="ig-bio"><b>Maison Lune · Boulangerie</b><br>Levain, viennoiseries &amp; tartes du jour<br>📍 Paris 11e · 7h–20h, fermé lundi<br><span style="color:#2a4f8f">Commandes pour le week-end ↓</span></div>
+    <div class="ig-hl"><span>Le pain</span><span>Tartes</span><span>Horaires</span><span>Avis</span></div>
+    <div class="ig-grid"><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span><span class="ph" style="aspect-ratio:1/1" role="presentation"></span></div>
+  </div></div>
+  <div class="phone-tag r"><b>Exemple</b>compte imaginé pour<br>une boulangerie du 11e</div><div class="phone-tag"><b>9</b>photos prêtes pour le lancement</div>
+</div></div>
+</div></section>
 
-<main>
-  <header class="head">
-    <div class="meta"><span>Bon d'intervention nº 0001</span><span class="hsm">Paris et petite couronne</span><span>Ouverture janvier 2027</span></div>
-    <h1 class="wordmark"><span>Kramer</span><span><span class="slash">/</span>Services</span></h1>
-    <p class="lede">Instagram et site web pour les commerces de Paris.</p>
-  </header>
+<section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
+  <li><b>Prix affichés</b>Pas de devis mystère : tout est sur la carte.</li>
+  <li><b>Sans engagement</b>Résiliable chaque mois, sans frais.</li>
+  <li><b>Tout est à vous</b>Domaine, site, compte, fiche Google.</li>
+  <li><b>En personne</b>Un seul interlocuteur, qui vient chez vous.</li>
+</ul></div></section>
 
-  <section class="section" aria-labelledby="h-offre">
-    <h2 class="label" id="h-offre"><span>01 · Ce que je fais</span><span>Cochez ce qui vous intéresse</span></h2>
-    <form class="ticket" id="ticket" onsubmit="return sendTicket(event)">
-      <label class="row"><input type="checkbox" name="s" value="Instagram — création ou remise à neuf du compte"><span class="box"></span>
-        <span class="row-body"><span class="row-title">Instagram — création ou remise à neuf du compte</span>
-        <span class="row-note">bio, highlights, identité visuelle, premières publications</span></span><span class="code">IG-01</span></label>
-      <label class="row"><input type="checkbox" name="s" value="Instagram — gestion au mois"><span class="box"></span>
-        <span class="row-body"><span class="row-title">Instagram — gestion au mois</span>
-        <span class="row-note">photos, posts, stories et reels, calendrier, bilan mensuel</span></span><span class="code">IG-02</span></label>
-      <label class="row"><input type="checkbox" name="s" value="Site web vitrine"><span class="box"></span>
-        <span class="row-body"><span class="row-title">Site web vitrine</span>
-        <span class="row-note">une à cinq pages, pensé pour le téléphone, rapide, à votre nom de domaine</span></span><span class="code">WEB-01</span></label>
-      <label class="row"><input type="checkbox" name="s" value="Google Maps — fiche d'établissement"><span class="box"></span>
-        <span class="row-body"><span class="row-title">Google Maps — fiche d'établissement</span>
-        <span class="row-note">être trouvé quand on cherche « café Paris 11e » à deux rues de chez vous</span></span><span class="code">MAP-01</span></label>
-      <button class="send" type="submit">Envoyer la demande →</button>
-      <p class="hint">Ouvre votre messagerie avec un message prérempli. Aucune donnée n'est collectée par ce site.</p>
-    </form>
-  </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Le Marais</span><span>Montmartre</span><span>Batignolles</span><span>Canal Saint-Martin</span><span>Belleville</span><span>Oberkampf</span><span>Saint-Germain</span><span>Butte-aux-Cailles</span><span>Bastille</span><span>Pigalle</span><span>Charonne</span><span>Vincennes</span><span>Montreuil</span><span>Boulogne</span><span>Le Marais</span><span>Montmartre</span><span>Batignolles</span><span>Canal Saint-Martin</span><span>Belleville</span><span>Oberkampf</span><span>Saint-Germain</span><span>Butte-aux-Cailles</span><span>Bastille</span><span>Pigalle</span><span>Charonne</span><span>Vincennes</span><span>Montreuil</span><span>Boulogne</span></div></div>
 
-  <section class="section" aria-labelledby="h-pour">
-    <h2 class="label" id="h-pour"><span>02 · Pour qui</span></h2>
-    <div class="prose">
-      <p>Cafés, restaurants, boulangeries, salons de coiffure et de beauté, boutiques, artisans, praticiens indépendants. Des commerces qui font bien leur métier et n'ont pas le temps de s'occuper de leur image en ligne.</p>
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
+  <p>Vos clients vous cherchent sur Google Maps, vous découvrent sur Instagram et vérifient vos horaires sur votre site. Je m'occupe des trois, pour qu'ils racontent la même histoire que votre boutique.</p></div>
+  <div class="cards three">
+    <a class="card rv" href="/instagram/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Une photo de café prise au téléphone sur une table de terrasse"></span></div><h3>Instagram</h3><p>Un compte soigné, des photos qui donnent envie de pousser la porte, publié régulièrement.</p><span class="more">Gestion Instagram</span></a>
+    <a class="card rv" href="/site-internet/"><div class="card-img"><span class="ph" style="aspect-ratio:3/2" role="img" aria-label="Une commerçante consulte un ordinateur portable sur le comptoir de sa boutique"></span></div><h3>Site internet</h3><p>Un site vitrine rapide et élégant, à votre nom, qui répond aux questions avant qu'on vous appelle.</p><span class="more">Création de site</span></a>
+    <a class="card rv" href="/google-maps/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Une passante cherche une adresse sur son téléphone devant une vitrine"></span></div><h3>Google Maps</h3><p>Une fiche complète et à jour, pour apparaître quand on cherche «&nbsp;près de moi&nbsp;».</p><span class="more">Fiche Google Maps</span></a>
+  </div>
+</div></section>
+
+<section class="sec band"><div class="wrap"><div class="carte rv">
+  <div class="carte-title"><h2>La carte</h2><p>Prix nets · sans engagement · tout vous appartient</p></div>
+  <div class="carte-cols">
+    <div>
+      <h3>Pour démarrer</h3>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/google-maps/">Fiche Google Maps</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>190 €</span></div><p class="dish-desc">Création ou reprise de votre fiche, photos, horaires, catégories, lien d'avis et QR code pour le comptoir.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/instagram/">Instagram, mise en place</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>390 €</span></div><p class="dish-desc">Profil, bio, couvertures de stories à la une, neuf premières publications et modèles réutilisables.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/site-internet/">Site internet vitrine</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>990 €</span></div><p class="dish-desc">Trois à cinq pages, pensé pour le téléphone, rapide, à votre nom de domaine. Le site est à vous.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/tarifs/#pack">Pack Lancement</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>1 390 €</span></div><p class="dish-desc">Google Maps, mise en place Instagram et site internet, ensemble. L'essentiel pour exister en ligne.</p></div>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-comment">
-    <h2 class="label" id="h-comment"><span>03 · Comment ça se passe</span></h2>
-    <ol class="steps">
-      <li>On se voit chez vous, vingt minutes, gratuitement.</li>
-      <li>Je vous envoie une proposition claire, avec un prix fixe.</li>
-      <li>Je crée : photos, compte, site. Vous validez.</li>
-      <li>Lancement, puis suivi au mois si vous le souhaitez. Le compte, le site et le nom de domaine restent à vous.</li>
-    </ol>
-  </section>
-
-  <section class="section" id="contact" aria-labelledby="h-contact">
-    <h2 class="label" id="h-contact"><span>04 · Contact</span></h2>
-    <div class="prose">
-      <p>Matteo Kramer · <a id="mail" href="#">écrire un e-mail</a><noscript>contact [at] kramer.services</noscript></p>
-      <p lang="en"><em>English spoken. Websites and Instagram for small businesses in Paris.</em></p>
+    <div>
+      <h3>Au mois</h3>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/instagram/#formules">Instagram Essentiel</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>290 €<small>/mois</small></span></div><p class="dish-desc">Huit publications et des stories chaque semaine, légendes, calendrier, point mensuel.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/instagram/#formules">Instagram Plus</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>490 €<small>/mois</small></span></div><p class="dish-desc">Douze publications dont des reels, une séance photo chez vous chaque mois, réponses aux commentaires.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/google-maps/#suivi">Suivi Google</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>59 €<small>/mois</small></span></div><p class="dish-desc">Posts Google réguliers, photos fraîches, réponses aux avis, horaires des jours fériés.</p></div>
+      <div class="dish"><div class="dish-line"><a class="dish-name" href="/site-internet/#entretien">Entretien du site</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>19 €<small>/mois</small></span></div><p class="dish-desc">Petites modifications, menu ou horaires à jour, vérifications techniques. Optionnel.</p></div>
     </div>
-  </section>
+  </div>
+  <p class="carte-foot">TVA non applicable, art. 293 B du CGI : les prix affichés sont ceux que vous payez. Résiliable chaque mois.</p>
+</div></div></section>
 
-  <footer class="foot">© Kramer Services 2026 · <a href="mentions-legales/">Mentions légales</a></footer>
+<section class="sec" id="pour-qui"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Pour qui</p><h2>Les commerces qui font <span class="accent">la vie</span> d'un quartier.</h2></div>
+  <p>Pas seulement les restaurants. Boulangeries, cafés, fleuristes, salons, boutiques de créateurs, caves, librairies, ateliers : si vos clients passent devant votre vitrine, vous êtes au bon endroit.</p></div>
+  <div class="cards">
+    <a class="card rv" href="/pour/restaurants-et-cafes/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Un bistrot parisien en service, assiettes posées sur le comptoir en zinc"></span></div><h3>Restaurants &amp; cafés</h3><p>Remplir la salle en semaine, pas seulement le samedi.</p></a>
+    <a class="card rv" href="/pour/boutiques-et-createurs/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Une boutique de créateur à Paris, vêtements et objets sur des étagères en bois"></span></div><h3>Boutiques &amp; créateurs</h3><p>Montrer les nouveautés avant qu'elles partent.</p></a>
+    <a class="card rv" href="/pour/beaute-et-bien-etre/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Un salon de coiffure parisien lumineux, fauteuil et miroir"></span></div><h3>Beauté &amp; bien-être</h3><p>Un agenda plein et des avis qui rassurent.</p></a>
+    <a class="card rv" href="/pour/artisans-et-commerces-de-quartier/"><div class="card-img"><span class="ph" style="aspect-ratio:4/5" role="img" aria-label="Les mains d'une fleuriste composant un bouquet dans son atelier"></span></div><h3>Artisans &amp; commerces</h3><p>Le savoir-faire, enfin visible depuis la rue d'à côté.</p></a>
+  </div>
+</div></section>
+
+<div class="wrap rv"><div class="split-img wide" style="aspect-ratio:21/9;border-radius:28px"><span class="ph" style="aspect-ratio:21/9" role="img" aria-label="Une rue commerçante parisienne au petit matin, vitrines et terrasses"></span></div></div>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
+  <p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p></div>
+  <ol class="steps">
+    <li class="rv"><h3>On se rencontre</h3><p>Vingt minutes dans votre commerce. Je regarde votre fiche Google, votre Instagram et votre vitrine.</p><span class="when">Gratuit</span></li>
+    <li class="rv"><h3>Je vous propose</h3><p>Une proposition écrite, courte, avec un prix fixe tiré de la carte. Pas de surprise.</p><span class="when">Sous 48 h</span></li>
+    <li class="rv"><h3>Je crée</h3><p>Séance photo chez vous, textes, compte, site. Vous validez chaque étape avant la mise en ligne.</p><span class="when">1 à 3 semaines</span></li>
+    <li class="rv"><h3>On fait vivre</h3><p>Publications régulières, avis, mises à jour. Un point chaque mois, et vous arrêtez quand vous voulez.</p><span class="when">Chaque mois</span></li>
+  </ol>
+</div></section>
+
+<section class="sec band"><div class="wrap">
+  <div class="case">
+    <div class="rv"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div><span class="ph" style="aspect-ratio:16/10" role="img" aria-label="Page d'accueil du site kramer.paris, galerie d'art contemporain"></span></div></div>
+    <div class="rv"><p class="kicker">Réalisation</p><h3>Galerie Kramer, <span class="accent">Paris 10e</span></h3><p class="meta">Site internet · Instagram · Google Maps</p>
+      <p>Une galerie d'art contemporain installée dans un appartement : un site sobre et rapide, bilingue, avec registre des expositions, fiche Google et compte Instagram tenus à jour à chaque vernissage.</p>
+      <a class="btn ghost" href="/realisations/galerie-kramer/">Voir le projet <span class="arr">→</span></a></div>
+  </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <p class="kicker">Pourquoi Kramer Services</p>
+  <p class="manifesto rv">Les grandes plateformes vous louent un site à l'année. Moi, je vous <span class="accent">construis</span> une présence qui vous ressemble, et je vous la <span class="accent">laisse</span>.</p>
+  <p class="sign">Matteo Kramer, fondateur</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Questions fréquentes</p><h2>Ce qu'on me demande <span class="accent">au comptoir</span>.</h2></div><p>Une autre question ? Écrivez-moi, je réponds sous 24 heures ouvrées.</p></div>
+  <div class="faq"><details><summary>Combien coûte une présence en ligne complète ?</summary><div class="ans"><p>Pour démarrer, comptez 1 390 € pour le Pack Lancement (fiche Google Maps, mise en place Instagram et site internet), payé une fois. Ensuite, la gestion Instagram démarre à 290 € par mois, uniquement si vous le souhaitez. Tous les prix sont publiés sur la page <a href="/tarifs/">Tarifs</a>.</p></div></details><details><summary>Est-ce que je suis engagé sur douze mois ?</summary><div class="ans"><p>Non. Les formules mensuelles se résilient chaque mois, sans frais ni préavis compliqué. Je préfère que vous restiez parce que ça marche.</p></div></details><details><summary>À qui appartiennent le site, le compte Instagram et la fiche Google ?</summary><div class="ans"><p>À vous, entièrement. Le nom de domaine est à votre nom, vous êtes propriétaire du compte Instagram et de la fiche Google, et vous gardez tout si nous arrêtons de travailler ensemble. C'est la différence avec les sites loués à l'abonnement.</p></div></details><details><summary>Je n'ai pas de photos, est-ce un problème ?</summary><div class="ans"><p>Non, je m'en occupe. Je viens les faire chez vous, à la lumière du jour, pendant un moment calme. Les formules Instagram Plus incluent une séance photo chaque mois.</p></div></details><details><summary>En combien de temps est-ce en ligne ?</summary><div class="ans"><p>Une fiche Google Maps est prête en quelques jours (la validation par Google peut prendre jusqu'à deux semaines). Un compte Instagram remis à neuf, une à deux semaines. Un site vitrine, deux à trois semaines après la séance photo.</p></div></details><details><summary>Vous travaillez dans quels quartiers ?</summary><div class="ans"><p>Dans tout Paris et la petite couronne. Je me déplace chez vous pour le premier rendez-vous et pour les photos.</p></div></details></div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="cta-band rv">
+  <div><h2>Parlons de <span class="accent">votre</span> commerce.</h2><p>Un premier rendez-vous de vingt minutes, chez vous, sans engagement. Vous repartez avec trois idées concrètes, que vous travailliez avec moi ou non.</p></div>
+  <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir les tarifs</a></div>
+</div></div></section>
+
 </main>
-
-<div class="chrome cb">
-  <span>© Kramer Services 2026</span>
-  <span><a href="mentions-legales/">Mentions légales</a></span>
-</div>
-
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/">Kramer <i>Services</i></a>
+        <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. Paris et petite couronne.</p>
+        <p><a data-mail href="#">contact [at] kramer.services</a></p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="/instagram/">Gestion Instagram</a></li>
+        <li><a href="/site-internet/">Site internet vitrine</a></li>
+        <li><a href="/google-maps/">Fiche Google Maps</a></li>
+        <li><a href="/tarifs/">Tarifs</a></li>
+      </ul></div>
+      <div><h4>Pour qui</h4><ul>
+        <li><a href="/pour/restaurants-et-cafes/">Restaurants et cafés</a></li>
+        <li><a href="/pour/boutiques-et-createurs/">Boutiques et créateurs</a></li>
+        <li><a href="/pour/beaute-et-bien-etre/">Beauté et bien-être</a></li>
+        <li><a href="/pour/artisans-et-commerces-de-quartier/">Artisans et commerces</a></li>
+      </ul></div>
+      <div><h4>Kramer Services</h4><ul>
+        <li><a href="/realisations/">Réalisations</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li><a href="/journal/">Journal</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Kramer Services · Matteo Kramer, entrepreneur individuel (EI)</span>
+      <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · Sans cookies</span>
+    </div>
+  </div>
+</footer>
 <script>
-/* Address assembled at runtime, as on kramer.paris. TODO: confirm the iCloud address. */
-var EMAIL = 'contact' + '@' + 'kramer' + '.' + 'services';
-var m = document.getElementById('mail');
-m.href = 'mailto:' + EMAIL; m.textContent = EMAIL;
-function sendTicket(e){
-  e.preventDefault();
-  var picked = [].slice.call(document.querySelectorAll('#ticket input:checked')).map(function(i){return '- ' + i.value;});
-  var body = 'Bonjour,\n\nJe suis intéressé(e) par :\n' + (picked.length ? picked.join('\n') : '- (à préciser)') +
-             '\n\nMon commerce :\nAdresse / arrondissement :\nTéléphone :\n\nMerci,';
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Demande — Kramer Services') + '&body=' + encodeURIComponent(body);
-  return false;
-}
+(function(){
+  var E='contact'+'@'+'kramer'+'.'+'services';
+  document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+E;if(!a.children.length)a.textContent=E;});document.querySelectorAll('[data-mail-text]').forEach(function(t){t.textContent=E;});
+  var f=document.getElementById('demande');
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();
+    var v=function(n){var el=f.elements[n];return el?el.value.trim():'';};
+    var s=[].slice.call(f.querySelectorAll('input[type=checkbox]:checked')).map(function(i){return '- '+i.value;});
+    var b='Bonjour,\n\n'+(s.length?'Je suis intéressé(e) par :\n'+s.join('\n')+'\n\n':'')+(v('message')?v('message')+'\n\n':'')+
+      'Nom : '+v('nom')+'\nCommerce : '+v('commerce')+'\nAdresse / arrondissement : '+v('quartier')+'\nTéléphone : '+v('tel')+'\n\nMerci,\n'+v('nom');
+    location.href='mailto:'+E+'?subject='+encodeURIComponent('Demande de rendez-vous'+(v('commerce')?' — '+v('commerce'):''))+'&body='+encodeURIComponent(b);
+  });
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
+  else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+})();
 </script>
 </body>
 </html>
