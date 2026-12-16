@@ -1,10 +1,11 @@
 // Shared layout: <head>, header, footer, structured data, image helper.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, INSTAGRAM, AREA, LEGAL } from './config.mjs';
 import { IMAGES } from './images.mjs';
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const RATIO = r => { const [a, b] = r.split(':').map(Number); return [a, b]; };
