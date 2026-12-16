@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kramer Services · Instagram et site web pour les commerces de Paris</title>
+<meta name="description" content="Kramer Services crée et anime le compte Instagram et le site web des petits commerces parisiens : cafés, restaurants, salons, boutiques, artisans. Ouverture janvier 2027.">
+<link rel="canonical" href="https://kramer.services/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<meta name="theme-color" content="#FF5A1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kramer Services">
+<meta property="og:description" content="Instagram et site web pour les commerces de Paris.">
+<meta property="og:url" content="https://kramer.services/">
+<meta property="og:locale" content="fr_FR">
+<!-- TODO: og:image (1200x630, wordmark on white) once the identity is final -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "@id":"https://kramer.services/#business",
+  "name":"Kramer Services",
+  "url":"https://kramer.services/",
+  "description":"Création et gestion de comptes Instagram et de sites web pour les petits commerces à Paris.",
+  "areaServed":{"@type":"City","name":"Paris"},
+  "founder":{"@type":"Person","name":"Matteo Kramer"},
+  "knowsLanguage":["fr","en"]
+}
+</script>
+</head>
+<body>
+
+<div class="chrome ct">
+  <span><a href="/">Kramer Services</a></span>
+  <span><span class="hsm">Paris · </span><a href="#contact">Contact</a></span>
+</div>
+
+<main>
+  <header class="head">
+    <div class="meta"><span>Bon d'intervention nº 0001</span><span class="hsm">Paris et petite couronne</span><span>Ouverture janvier 2027</span></div>
+    <h1 class="wordmark"><span>Kramer</span><span><span class="slash">/</span>Services</span></h1>
+    <p class="lede">Instagram et site web pour les commerces de Paris.</p>
+  </header>
+
+  <section class="section" aria-labelledby="h-offre">
+    <h2 class="label" id="h-offre"><span>01 · Ce que je fais</span><span>Cochez ce qui vous intéresse</span></h2>
+    <form class="ticket" id="ticket" onsubmit="return sendTicket(event)">
+      <label class="row"><input type="checkbox" name="s" value="Instagram — création ou remise à neuf du compte"><span class="box"></span>
+        <span class="row-body"><span class="row-title">Instagram — création ou remise à neuf du compte</span>
+        <span class="row-note">bio, highlights, identité visuelle, premières publications</span></span><span class="code">IG-01</span></label>
+      <label class="row"><input type="checkbox" name="s" value="Instagram — gestion au mois"><span class="box"></span>
+        <span class="row-body"><span class="row-title">Instagram — gestion au mois</span>
+        <span class="row-note">photos, posts, stories et reels, calendrier, bilan mensuel</span></span><span class="code">IG-02</span></label>
+      <label class="row"><input type="checkbox" name="s" value="Site web vitrine"><span class="box"></span>
+        <span class="row-body"><span class="row-title">Site web vitrine</span>
+        <span class="row-note">une à cinq pages, pensé pour le téléphone, rapide, à votre nom de domaine</span></span><span class="code">WEB-01</span></label>
+      <label class="row"><input type="checkbox" name="s" value="Google Maps — fiche d'établissement"><span class="box"></span>
+        <span class="row-body"><span class="row-title">Google Maps — fiche d'établissement</span>
+        <span class="row-note">être trouvé quand on cherche « café Paris 11e » à deux rues de chez vous</span></span><span class="code">MAP-01</span></label>
+      <button class="send" type="submit">Envoyer la demande →</button>
+      <p class="hint">Ouvre votre messagerie avec un message prérempli. Aucune donnée n'est collectée par ce site.</p>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="h-pour">
+    <h2 class="label" id="h-pour"><span>02 · Pour qui</span></h2>
+    <div class="prose">
+      <p>Cafés, restaurants, boulangeries, salons de coiffure et de beauté, boutiques, artisans, praticiens indépendants. Des commerces qui font bien leur métier et n'ont pas le temps de s'occuper de leur image en ligne.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-comment">
+    <h2 class="label" id="h-comment"><span>03 · Comment ça se passe</span></h2>
+    <ol class="steps">
+      <li>On se voit chez vous, vingt minutes, gratuitement.</li>
+      <li>Je vous envoie une proposition claire, avec un prix fixe.</li>
+      <li>Je crée : photos, compte, site. Vous validez.</li>
+      <li>Lancement, puis suivi au mois si vous le souhaitez. Le compte, le site et le nom de domaine restent à vous.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="h-contact">
+    <h2 class="label" id="h-contact"><span>04 · Contact</span></h2>
+    <div class="prose">
+      <p>Matteo Kramer · <a id="mail" href="#">écrire un e-mail</a><noscript>contact [at] kramer.services</noscript></p>
+      <p lang="en"><em>English spoken. Websites and Instagram for small businesses in Paris.</em></p>
+    </div>
+  </section>
+
+  <footer class="foot">© Kramer Services 2026 · <a href="mentions-legales/">Mentions légales</a></footer>
+</main>
+
+<div class="chrome cb">
+  <span>© Kramer Services 2026</span>
+  <span><a href="mentions-legales/">Mentions légales</a></span>
+</div>
+
+<script>
+/* Address assembled at runtime, as on kramer.paris. TODO: confirm the iCloud address. */
+var EMAIL = 'contact' + '@' + 'kramer' + '.' + 'services';
+var m = document.getElementById('mail');
+m.href = 'mailto:' + EMAIL; m.textContent = EMAIL;
+function sendTicket(e){
+  e.preventDefault();
+  var picked = [].slice.call(document.querySelectorAll('#ticket input:checked')).map(function(i){return '- ' + i.value;});
+  var body = 'Bonjour,\n\nJe suis intéressé(e) par :\n' + (picked.length ? picked.join('\n') : '- (à préciser)') +
+             '\n\nMon commerce :\nAdresse / arrondissement :\nTéléphone :\n\nMerci,';
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Demande — Kramer Services') + '&body=' + encodeURIComponent(body);
+  return false;
+}
+</script>
+</body>
+</html>
