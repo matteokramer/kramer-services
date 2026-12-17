@@ -1,4 +1,5 @@
-import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, ORG } from './layout.mjs';
+import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, ORG, croquis } from './layout.mjs';
+const SECTOR_ART = { 'restaurants-et-cafes': 'serveur', 'boutiques-et-createurs': 'boutique', 'beaute-et-bien-etre': 'coiffeuse', 'artisans-et-commerces-de-quartier': 'fleuriste' };
 import { PRICES as P, eur, SITE, LEGAL, NAME } from './config.mjs';
 import { MORE_ARTICLES } from './articles.mjs';
 
@@ -66,7 +67,7 @@ export const sectorPages = () => SECTORS.map(s => {
   const p = `/pour/${s.slug}/`;
   const crumbs = [['Pour qui', '/#pour-qui'], [s.name, p]];
   const body = `
-${phero({ crumbs: [[s.name, p]], kicker: s.name + ' · Paris', h1: s.h1, lede: s.lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir les tarifs</a></div>` })}
+${phero({ crumbs: [[s.name, p]], art: croquis(SECTOR_ART[s.slug], { w: 210 }), kicker: s.name + ' · Paris', h1: s.h1, lede: s.lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir les tarifs</a></div>` })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
   <div class="split-img rv">${img(s.image, { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
   <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Ce que je vois <span class="accent">souvent</span></h2>${ticks(s.problems)}
@@ -189,7 +190,7 @@ export const readsHtml = (slugs, title = 'À lire <span class="accent">aussi</sp
 
 export function journal() {
   const body = `
-${phero({ crumbs: [['Journal', '/journal/']], kicker: 'Journal', h1: 'Conseils <span class="accent">de comptoir</span>.', lede: 'Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.' })}
+${phero({ crumbs: [['Journal', '/journal/']], art: croquis('cafe', { w: 220 }), kicker: 'Journal', h1: 'Conseils <span class="accent">de comptoir</span>.', lede: 'Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="posts">
 ${ARTICLES.map(a => `<a class="post rv" href="/journal/${a.slug}/"><div class="post-img">${img(a.image, { sizes: '(max-width:760px) 100vw, 50vw' })}</div><h3>${a.title}</h3><p>${a.excerpt}</p></a>`).join('\n')}
 </div></div></section>
@@ -258,6 +259,6 @@ ${phero({ crumbs: [['Confidentialité', '/confidentialite/']], h1: 'Confidential
 
 export function notFound() {
   const body = `
-${phero({ kicker: 'Erreur 404', h1: 'Cette page a <span class="accent">fermé boutique</span>.', lede: 'Elle a peut-être déménagé, ou n\'a jamais existé. Voici quelques adresses sûres.', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/">Retour à l'accueil <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tarifs</a><a class="btn ghost" href="/contact/">Contact</a></div>` })}`;
+${phero({ art: croquis('pigeon', { w: 240, blob: true }), kicker: 'Erreur 404', h1: 'Cette page a <span class="accent">fermé boutique</span>.', lede: 'Elle a peut-être déménagé, ou n\'a jamais existé. Voici quelques adresses sûres.', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/">Retour à l'accueil <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tarifs</a><a class="btn ghost" href="/contact/">Contact</a></div>` })}`;
   return { path: '/404.html', file: '404.html', html: page({ path: '/404.html', title: 'Page introuvable · Kramer Services', description: 'Cette page n\'existe pas.', body, noindex: true }) };
 }

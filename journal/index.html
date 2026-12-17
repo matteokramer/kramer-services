@@ -40,12 +40,14 @@
 </header>
 <main id="contenu">
 
-<section class="phero"><div class="wrap">
+<section class="phero has-art"><div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span>Journal</nav>
+  <div class="phero-grid"><div>
   <p class="kicker">Journal</p>
   <h1>Conseils <span class="accent">de comptoir</span>.</h1>
   <p class="lede">Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.</p>
   
+  </div><div class="phero-art"><span class="croq rv" aria-hidden="true" style="--w:220px;--ar:760/718;--src:url(/images/croquis/croquis-cafe.png)"><i></i></span></div></div>
 </div></section>
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="posts">
 <a class="post rv" href="/journal/par-quoi-commencer-instagram-site-google-maps/"><div class="post-img"><img src="/images/bandeau-rue.jpg" width="2400" height="1030" alt="Une rue commerçante parisienne au petit matin, vitrines et terrasses" loading="lazy" decoding="async" sizes="(max-width:760px) 100vw, 50vw"></div><h3>Instagram, site internet ou Google Maps : par quoi commencer ?</h3><p>Budget serré, peu de temps : le bon ordre pour exister en ligne, selon votre type de commerce.</p></a>
@@ -69,6 +71,7 @@
         <a class="brand" href="/">Kramer <i>Services</i></a>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. Paris et petite couronne.</p>
         <p><a data-mail href="#">contact [at] kramer.services</a><br><a href="tel:+33759359582">07 59 35 95 82</a></p>
+        <span class="croq rv foot-croq" aria-hidden="true" style="--w:150px;--ar:760/547;--src:url(/images/croquis/croquis-velo.png)"><i></i></span>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
@@ -135,6 +138,10 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
   else document.querySelectorAll('.rv').forEach(reveal);
+  // Croquis: load the ink mask shortly before it scrolls into view
+  var cq=document.querySelectorAll('.croq');
+  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ld');io2.unobserve(x.target);}});},{rootMargin:'400px 0px'});cq.forEach(function(e){io2.observe(e);});}
+  else cq.forEach(function(e){e.classList.add('ld');});
 })();
 </script>
 </body>

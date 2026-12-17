@@ -83,4 +83,32 @@ export const IMAGES = {
   'journal-maps': { ratio: '16:9', size: '1600 x 900', where: 'Article: fiche Google Maps',
     alt: 'Une vitrine de commerce parisien éclairée à la tombée du jour',
     prompt: 'A welcoming small shop window in Paris at blue hour, warm interior light spilling onto the pavement, a couple walking towards the door, no readable signage.' },
+
+  // ---------- Croquis: ink scribble illustrations (Firefly, Nano Banana Pro) ----------
+  // Converted to transparent PNG masks in images/croquis/ and drawn in the site ink with CSS (see croquis() in layout.mjs).
+  // Untouched originals: BRAND/illustrations/firefly-originals/.
+  'croquis/croquis-boulanger': { ratio: 'libre', size: '575 x 760', where: '/tarifs/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a baker with a moustache and apron holding baguettes. No text, no letters.' },
+  'croquis/croquis-boutique': { ratio: 'libre', size: '623 x 760', where: '/pour/boutiques-et-createurs/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a boutique owner with a beret and round glasses holding a small vase with a sprig. No text, no letters.' },
+  'croquis/croquis-cafe': { ratio: 'libre', size: '760 x 718', where: 'Home "Comment ça se passe" + /journal/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a round bistro table with two espressos, an open notebook, a pencil and a croissant. No text, no letters.' },
+  'croquis/croquis-coiffeuse': { ratio: 'libre', size: '424 x 760', where: '/pour/beaute-et-bien-etre/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a hairdresser with piled curly hair holding scissors and a comb. No text, no letters.' },
+  'croquis/croquis-commerce': { ratio: 'libre', size: '760 x 705', where: '/contact/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a little shopfront with a striped scalloped awning, the shopkeeper waving in the doorway. No text, no letters.' },
+  'croquis/croquis-epingle': { ratio: 'libre', size: '720 x 760', where: '/google-maps/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a map pin with a heart over a doodled street grid with a café and trees. No text, no letters.' },
+  'croquis/croquis-fleuriste': { ratio: 'libre', size: '602 x 760', where: '/pour/artisans-et-commerces-de-quartier/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a florist with a bob haircut and striped top holding a bouquet. No text, no letters.' },
+  'croquis/croquis-ordinateur': { ratio: 'libre', size: '760 x 517', where: '/site-internet/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a laptop showing a little shopfront with a cursor, a plant and a coffee cup. No text, no letters.' },
+  'croquis/croquis-pigeon': { ratio: 'libre', size: '735 x 760', where: 'Home hero (on the phone mockup) + 404', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a plump Paris pigeon. No text, no letters.' },
+  'croquis/croquis-serveur': { ratio: 'libre', size: '510 x 760', where: 'La carte (home + /tarifs/), /pour/restaurants-et-cafes/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a café waiter holding a tray with an espresso and a croissant. No text, no letters.' },
+  'croquis/croquis-telephone': { ratio: 'libre', size: '760 x 628', where: '/instagram/ hero', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of two hands photographing a croissant and a coffee with a phone. No text, no letters.' },
+  'croquis/croquis-velo': { ratio: 'libre', size: '760 x 547', where: 'Footer, every page', alt: '', decorative: true, illustration: true,
+    prompt: 'Loose hand-drawn ink illustration, black ink and grainy crayon shading on white paper, playful editorial doodle, of a bicycle with baguettes and tulips in the front basket. No text, no letters.' },
 };

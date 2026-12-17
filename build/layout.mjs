@@ -121,6 +121,7 @@ ${crumbs ? '' : ''}${body}
         <a class="brand" href="/">Kramer <i>Services</i></a>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. ${AREA}.</p>
         <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}</p>
+        ${croquis('velo', { w: 150, cls: 'foot-croq' })}
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
@@ -187,6 +188,10 @@ ${crumbs ? '' : ''}${body}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
   else document.querySelectorAll('.rv').forEach(reveal);
+  // Croquis: load the ink mask shortly before it scrolls into view
+  var cq=document.querySelectorAll('.croq');
+  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ld');io2.unobserve(x.target);}});},{rootMargin:'400px 0px'});cq.forEach(function(e){io2.observe(e);});}
+  else cq.forEach(function(e){e.classList.add('ld');});
 })();
 </script>
 </body>
@@ -197,13 +202,24 @@ ${crumbs ? '' : ''}${body}
 // ---------- Reusable blocks ----------
 export const crumbsHtml = list => `<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a>${list.map(([n, h], i) => i === list.length - 1 ? `<span>/</span>${n}` : `<span>/</span><a href="${h}">${n}</a>`).join('')}</nav>`;
 
-export const phero = ({ crumbs, kicker, h1, lede, extra = '' }) => `<section class="phero"><div class="wrap">
+export const phero = ({ crumbs, kicker, h1, lede, extra = '', art = '' }) => `<section class="phero${art ? ' has-art' : ''}"><div class="wrap">
   ${crumbs ? crumbsHtml(crumbs) : ''}
+  ${art ? '<div class="phero-grid"><div>' : ''}
   ${kicker ? `<p class="kicker">${kicker}</p>` : ''}
   <h1>${h1}</h1>
   ${lede ? `<p class="lede">${lede}</p>` : ''}
   ${extra}
+  ${art ? `</div><div class="phero-art">${art}</div></div>` : ''}
 </div></section>`;
+
+// Ink scribble illustration, drawn as a CSS mask so the ink takes the section colour.
+// Decorative: aria-hidden, fixed width + aspect-ratio (no layout shift), mask loaded when near the viewport.
+export function croquis(name, { w = 180, cls = '', blob = false } = {}) {
+  const meta = IMAGES['croquis/croquis-' + name];
+  if (!meta) throw new Error('Unknown croquis ' + name);
+  const [iw, ih] = meta.size.split('x').map(s => parseInt(s, 10));
+  return `<span class="croq rv${blob ? ' blob' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true" style="--w:${w}px;--ar:${iw}/${ih};--src:url(/images/croquis/croquis-${name}.png)"><i></i></span>`;
+}
 
 export const faqHtml = items => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>`;
 export const faqLd = items => ({

@@ -41,12 +41,14 @@
 </header>
 <main id="contenu">
 
-<section class="phero"><div class="wrap">
+<section class="phero has-art"><div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span>Fiche Google Maps</nav>
+  <div class="phero-grid"><div>
   <p class="kicker">Google Maps · Paris</p>
   <h1>Votre fiche Google My Business : être trouvé <span class="accent">à deux rues</span> de chez vous.</h1>
   <p class="lede">Votre fiche Google est la vitrine que les passants voient avant la vraie. Je la crée ou la reprends, la complète et la rends irrésistible, en quelques jours.</p>
   <div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tous les tarifs</a></div>
+  </div><div class="phero-art"><span class="croq rv" aria-hidden="true" style="--w:220px;--ar:720/760;--src:url(/images/croquis/croquis-epingle.png)"><i></i></span></div></div>
 </div></section>
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
   <div class="split-img rv"><img src="/images/service-maps.jpg" width="1200" height="1500" alt="Une passante cherche une adresse sur son téléphone devant une vitrine" fetchpriority="high" decoding="async" sizes="(max-width:860px) 100vw, 50vw"></div>
@@ -83,6 +85,7 @@
         <a class="brand" href="/">Kramer <i>Services</i></a>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. Paris et petite couronne.</p>
         <p><a data-mail href="#">contact [at] kramer.services</a><br><a href="tel:+33759359582">07 59 35 95 82</a></p>
+        <span class="croq rv foot-croq" aria-hidden="true" style="--w:150px;--ar:760/547;--src:url(/images/croquis/croquis-velo.png)"><i></i></span>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
@@ -149,6 +152,10 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
   else document.querySelectorAll('.rv').forEach(reveal);
+  // Croquis: load the ink mask shortly before it scrolls into view
+  var cq=document.querySelectorAll('.croq');
+  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ld');io2.unobserve(x.target);}});},{rootMargin:'400px 0px'});cq.forEach(function(e){io2.observe(e);});}
+  else cq.forEach(function(e){e.classList.add('ld');});
 })();
 </script>
 </body>

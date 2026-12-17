@@ -1,4 +1,4 @@
-import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, phone, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
+import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, phone, croquis, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
 import { PRICES as P, eur, SITE, PHONE, PHONE_DISPLAY } from './config.mjs';
 import { readsHtml } from './pages-more.mjs';
 import fs from 'node:fs';
@@ -12,6 +12,7 @@ const dish = (name, href, price, desc, unit = '') =>
   `<div class="dish"><div class="dish-line"><a class="dish-name" href="${href}">${name}</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>${eur(price)}${unit}</span></div><p class="dish-desc">${desc}</p></div>`;
 
 export const carte = () => `<div class="carte rv">
+  ${croquis('serveur', { w: 110, cls: 'carte-croq' })}
   <div class="carte-title"><h2>La carte</h2><p>Prix nets · sans engagement · tout vous appartient</p></div>
   <div class="carte-cols">
     <div>
@@ -51,7 +52,7 @@ export function home() {
     <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir la carte des prix</a></div>
     <p class="hero-note">Premier rendez-vous gratuit, chez vous, en vingt minutes.</p>
   </div>
-  <div class="rv">${phone()}</div>
+  <div class="rv hero-art">${phone()}${croquis('pigeon', { w: 150, cls: 'hero-pigeon', blob: true })}</div>
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
@@ -90,7 +91,7 @@ export function home() {
 
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><div><p class="kicker">Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
-  <p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p></div>
+  <div class="sec-aside"><p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p>${croquis('cafe', { w: 150 })}</div></div>
   <ol class="steps">
     <li class="rv"><h3>On se rencontre</h3><p>Vingt minutes dans votre commerce. Je regarde votre fiche Google, votre Instagram et votre vitrine.</p><span class="when">Gratuit</span></li>
     <li class="rv"><h3>Je vous propose</h3><p>Une proposition écrite, courte, avec un prix fixe tiré de la carte. Pas de surprise.</p><span class="when">Sous 48 h</span></li>
@@ -131,9 +132,9 @@ ${ctaBand()}
 }
 
 // ---------- Service page helper ----------
-function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '', reads = null }) {
+function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '', reads = null, art = '' }) {
   const body = `
-${phero({ crumbs: [[serviceName, path]], kicker, h1, lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tous les tarifs</a></div>` })}
+${phero({ crumbs: [[serviceName, path]], kicker, h1, lede, art: art ? croquis(art, { w: 220 }) : '', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tous les tarifs</a></div>` })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
   <div class="split-img rv">${img(image, { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
   <div class="rv">${intro}<h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-top:28px">Ce qui est compris</h2>${ticks(includes)}</div>
@@ -183,7 +184,7 @@ export function instagram() {
   <div class="rv"><p class="kicker">Exemple</p><h2 class="h2">Une grille qui <span class="accent">donne faim</span>.</h2><p class="lead">Un compte Instagram de commerce n'a pas besoin de danser sur des tendances. Il doit répondre à trois questions en deux secondes : qu'est-ce que vous vendez, est-ce que c'est beau, et quand est-ce ouvert.</p><p>Bio claire avec l'adresse et les horaires, stories à la une pour les questions pratiques, et une grille cohérente qui donne envie de passer. C'est la base que je mets en place, puis que je fais vivre.</p></div>
 </div></div></section>`;
   return service({
-    id: 'instagram', path: '/instagram/', serviceName: 'Gestion Instagram', serviceType: 'Gestion de réseaux sociaux', price: P.igEssentiel,
+    id: 'instagram', art: 'telephone', path: '/instagram/', serviceName: 'Gestion Instagram', serviceType: 'Gestion de réseaux sociaux', price: P.igEssentiel,
     title: 'Community manager à Paris pour commerces · Instagram',
     description: `Community manager pour commerces parisiens : photos sur place, posts, stories et reels. Mise en place dès ${eur(P.igSetup)}, gestion dès ${eur(P.igEssentiel)}/mois, sans engagement.`,
     kicker: 'Gestion Instagram · Paris', h1: 'Community manager à Paris : un Instagram qui <span class="accent">fait venir</span> des clients.',
@@ -211,7 +212,7 @@ export function siteInternet() {
   <div class="rv"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><p class="hero-note">Exemple réel : <a href="/realisations/galerie-kramer/">le site de la galerie Kramer</a>.</p></div>
 </div></div></section>`;
   return service({
-    id: 'site', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
+    id: 'site', art: 'ordinateur', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
     title: `Création site internet à Paris pour commerces · dès ${eur(P.site)}`,
     description: `Site internet vitrine pour commerces et artisans à Paris : rapide, élégant, à votre nom. Dès ${eur(P.site)}, sans abonnement, mentions légales incluses.`,
     kicker: 'Site internet · Paris', h1: 'Création de site internet à Paris : un site vitrine <span class="accent">qui vous ressemble</span>.',
@@ -242,7 +243,7 @@ export function googleMaps() {
   <p>Ce qui compte : une fiche complète et active, des avis récents avec réponses, le même nom, la même adresse et le même téléphone partout, et un site qui parle de votre quartier. Je relie les trois, et votre <a href="/site-internet/">site internet</a> renvoie vers la fiche.</p></div></div>
 </div></section>`;
   return service({
-    id: 'maps', path: '/google-maps/', serviceName: 'Fiche Google Maps', serviceType: 'Optimisation de fiche Google Business Profile', price: P.maps,
+    id: 'maps', art: 'epingle', path: '/google-maps/', serviceName: 'Fiche Google Maps', serviceType: 'Optimisation de fiche Google Business Profile', price: P.maps,
     title: `Création fiche Google My Business à Paris · dès ${eur(P.maps)}`,
     description: `Création, reprise et optimisation de votre fiche Google Maps (Google Business Profile) à Paris : photos, horaires, catégories, avis. Dès ${eur(P.maps)}.`,
     kicker: 'Google Maps · Paris', h1: 'Votre fiche Google My Business : être trouvé <span class="accent">à deux rues</span> de chez vous.',
@@ -262,7 +263,7 @@ export function tarifs() {
     ['Y a-t-il des frais cachés ?', 'Non. Les seuls frais extérieurs possibles sont le nom de domaine (une quinzaine d\'euros par an, à votre nom) et, si vous en voulez, un budget de publicité payé directement à Meta ou Google.'],
   ];
   const body = `
-${phero({ crumbs: [['Tarifs', '/tarifs/']], kicker: 'Tarifs', h1: 'Des prix <span class="accent">affichés</span>, comme au restaurant.', lede: 'La plupart des agences ne publient pas leurs prix. Moi si : vous savez ce que vous payez avant même de m\'appeler. Pas d\'engagement, pas de frais cachés.' })}
+${phero({ crumbs: [['Tarifs', '/tarifs/']], art: croquis('boulanger', { w: 190 }), kicker: 'Tarifs', h1: 'Des prix <span class="accent">affichés</span>, comme au restaurant.', lede: 'La plupart des agences ne publient pas leurs prix. Moi si : vous savez ce que vous payez avant même de m\'appeler. Pas d\'engagement, pas de frais cachés.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">${carte()}</div></section>
 <section class="sec band" id="pack"><div class="wrap"><div class="split">
   <div class="rv"><p class="kicker">Pack Lancement</p><h2 class="h2">Tout pour exister en ligne, <span class="accent">en une fois</span>.</h2>
@@ -377,7 +378,7 @@ ${ctaBand()}`;
 export function contact() {
   const chip = v => `<label class="chip"><input type="checkbox" value="${v}"><span>${v}</span></label>`;
   const body = `
-${phero({ crumbs: [['Contact', '/contact/']], kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
+${phero({ crumbs: [['Contact', '/contact/']], art: croquis('commerce', { w: 260, blob: true }), kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split" style="align-items:start">
   <form class="form rv" id="demande">
     <fieldset><legend>Ce qui vous intéresse</legend><div class="chips">${['Instagram', 'Site internet', 'Google Maps', 'Pack Lancement', 'Je ne sais pas encore'].map(chip).join('')}</div></fieldset>

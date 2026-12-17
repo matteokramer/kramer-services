@@ -38,12 +38,14 @@
 </header>
 <main id="contenu">
 
-<section class="phero"><div class="wrap">
+<section class="phero has-art"><div class="wrap">
   
+  <div class="phero-grid"><div>
   <p class="kicker">Erreur 404</p>
   <h1>Cette page a <span class="accent">fermé boutique</span>.</h1>
   <p class="lede">Elle a peut-être déménagé, ou n'a jamais existé. Voici quelques adresses sûres.</p>
   <div class="btns" style="margin-top:28px"><a class="btn" href="/">Retour à l'accueil <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tarifs</a><a class="btn ghost" href="/contact/">Contact</a></div>
+  </div><div class="phero-art"><span class="croq rv blob" aria-hidden="true" style="--w:240px;--ar:735/760;--src:url(/images/croquis/croquis-pigeon.png)"><i></i></span></div></div>
 </div></section>
 </main>
 <footer class="foot">
@@ -53,6 +55,7 @@
         <a class="brand" href="/">Kramer <i>Services</i></a>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. Paris et petite couronne.</p>
         <p><a data-mail href="#">contact [at] kramer.services</a><br><a href="tel:+33759359582">07 59 35 95 82</a></p>
+        <span class="croq rv foot-croq" aria-hidden="true" style="--w:150px;--ar:760/547;--src:url(/images/croquis/croquis-velo.png)"><i></i></span>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
@@ -119,6 +122,10 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
   else document.querySelectorAll('.rv').forEach(reveal);
+  // Croquis: load the ink mask shortly before it scrolls into view
+  var cq=document.querySelectorAll('.croq');
+  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ld');io2.unobserve(x.target);}});},{rootMargin:'400px 0px'});cq.forEach(function(e){io2.observe(e);});}
+  else cq.forEach(function(e){e.classList.add('ld');});
 })();
 </script>
 </body>
