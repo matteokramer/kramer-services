@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, INSTAGRAM, AREA, LEGAL, PRICES } from './config.mjs';
+import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, PHONE_DISPLAY, INSTAGRAM, AREA, LEGAL, PRICES } from './config.mjs';
 import { IMAGES } from './images.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -120,7 +120,7 @@ ${crumbs ? '' : ''}${body}
       <div>
         <a class="brand" href="/">Kramer <i>Services</i></a>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. ${AREA}.</p>
-        <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE.replace(/^\+33/, '0').replace(/(\d)(?=(\d{2})+$)/g, '$1 ')}</a>` : ''}</p>
+        <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}</p>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
