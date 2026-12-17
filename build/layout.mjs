@@ -122,7 +122,7 @@ ${crumbs ? '' : ''}${body}
       <div>
         <h4>(01) Kramer Services</h4>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. ${AREA}.</p>
-        <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}</p>
+        <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}${INSTAGRAM ? `<br><a href="https://www.instagram.com/${INSTAGRAM}/" rel="me">@${INSTAGRAM}</a>` : ''}</p>
         ${croquis('velo', { w: 150, cls: 'foot-croq' })}
       </div>
       <div><h4>(02) Services</h4><ul>
@@ -142,7 +142,6 @@ ${crumbs ? '' : ''}${body}
         <li><a href="/a-propos/">À propos</a></li>
         <li><a href="/journal/">Journal</a></li>
         <li><a href="/contact/">Contact</a></li>
-        ${INSTAGRAM ? `<li><a href="https://www.instagram.com/${INSTAGRAM}/" rel="me">Instagram</a></li>` : ''}
       </ul></div>
     </div>
     <div class="foot-base">
