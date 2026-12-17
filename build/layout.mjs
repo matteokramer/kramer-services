@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Shared layout: <head>, header, footer, structured data, image helper.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,6 +7,9 @@ import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, PHONE_DISPLAY, INSTA
 import { IMAGES } from './images.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Cache-busting: a short hash of a local asset's contents, so its URL changes only when the file does.
+const _versions = {};
+export const assetVersion = f => _versions[f] ??= createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const RATIO = r => { const [a, b] = r.split(':').map(Number); return [a, b]; };
@@ -86,7 +90,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=${assetVersion('site.css')}">
 <meta name="theme-color" content="#F5EFE4">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${NAME}">
