@@ -25,8 +25,8 @@ export const carte = () => `<div class="carte rv">
     </div>
     <div>
       <h3>Au mois</h3>
-      ${dish('Instagram Essentiel', '/instagram/#formules', P.igEssentiel, 'Huit publications et des stories chaque semaine, légendes, calendrier, point mensuel.', '<small>/mois</small>')}
-      ${dish('Instagram Plus', '/instagram/#formules', P.igPlus, 'Douze publications dont des reels, une séance photo chez vous chaque mois, réponses aux commentaires.', '<small>/mois</small>')}
+      ${dish('Instagram Essentiel', '/instagram/#formules', P.igEssentiel, 'Huit publications par mois, des stories chaque semaine, légendes, calendrier, point mensuel.', '<small>/mois</small>')}
+      ${dish('Instagram Plus', '/instagram/#formules', P.igPlus, 'Douze publications par mois dont des reels, une séance photo chez vous chaque mois, réponses aux commentaires.', '<small>/mois</small>')}
       ${dish('Suivi Google', '/google-maps/#suivi', P.mapsMonthly, 'Posts Google réguliers, photos fraîches, réponses aux avis, horaires des jours fériés.', '<small>/mois</small>')}
       ${dish('Entretien du site', '/site-internet/#entretien', P.siteMonthly, 'Petites modifications, menu ou horaires à jour, vérifications techniques. Optionnel.', '<small>/mois</small>')}
     </div>
@@ -189,7 +189,7 @@ export function instagram() {
     <div class="plan feat rv"><span class="mnote note-tag" aria-label="Mon conseil">${NOTE_ARROW}mon conseil</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Huit publications par mois', 'Stories chaque semaine', 'Légendes et hashtags locaux', 'Calendrier validé avec vous', 'Point mensuel de 30 minutes'])}<a class="btn" href="/contact/">Choisir Essentiel</a></div>
     <div class="plan rv"><h3>Plus</h3><p class="for">Pour les commerces qui vivent de l'image.</p><p class="price">${eur(P.igPlus)}<small>/mois</small></p><p class="for">sans engagement</p>
-      ${ticks(['Douze publications dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn line" href="/contact/">Choisir Plus</a></div>
+      ${ticks(['Douze publications par mois, dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn line" href="/contact/">Choisir Plus</a></div>
   </div>
 </div></section>`;
   const extra = `<section class="sec"><div class="wrap"><div class="split rev">
