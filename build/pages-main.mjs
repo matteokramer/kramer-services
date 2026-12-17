@@ -94,7 +94,7 @@ export function home() {
   ${[
     ['rouge', '/pour/restaurants-et-cafes/', 'Restaurants &amp; cafés', 'Remplir la salle en semaine, pas seulement le samedi.', 'serveur'],
     ['bleu', '/pour/boutiques-et-createurs/', 'Boutiques &amp; créateurs', 'Montrer les nouveautés avant qu\'elles partent.', 'boutique'],
-    ['jaune', '/pour/beaute-et-bien-etre/', 'Beauté &amp; bien-être', 'Un agenda plein et des avis qui rassurent.', 'coiffeuse'],
+    ['jaune', '/pour/beaute-et-bien-etre/', 'Beauté &amp; bien‑être', 'Un agenda plein et des avis qui rassurent.', 'coiffeuse'],
     ['rouge', '/pour/artisans-et-commerces-de-quartier/', 'Artisans &amp; commerces', 'Le savoir-faire, enfin visible depuis la rue d\'à côté.', 'fleuriste'],
   ].map(([t, href, name, text, art], i) => `<li><a class="row b-${t}" href="${href}"><span class="idx">(0${i + 1})</span><span class="row-name">${name}</span><span class="row-text">${text}</span>${croquis(art, { w: 96, cls: 'row-croq' })}<span class="arr" aria-hidden="true">→</span></a></li>`).join('\n  ')}
   </ul>
@@ -187,7 +187,7 @@ export function instagram() {
   <div class="plans">
     <div class="plan rv"><h3>Mise en place</h3><p class="for">Une fois, pour repartir sur de bonnes bases.</p><p class="price">${eur(P.igSetup)}</p><p class="for">paiement unique</p>
       ${ticks(['Audit et nettoyage du profil', 'Bio, lien, boutons de contact', 'Couvertures des stories à la une', 'Séance photo chez vous', 'Neuf publications de lancement', 'Modèles Canva réutilisables', 'Une heure de formation'])}<a class="btn line" href="/contact/">Démarrer</a></div>
-    <div class="plan feat rv"><span class="tag">Le plus choisi</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
+    <div class="plan feat rv"><span class="tag">Mon conseil</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Huit publications par mois', 'Stories chaque semaine', 'Légendes et hashtags locaux', 'Calendrier validé avec vous', 'Point mensuel de 30 minutes'])}<a class="btn" href="/contact/">Choisir Essentiel</a></div>
     <div class="plan rv"><h3>Plus</h3><p class="for">Pour les commerces qui vivent de l'image.</p><p class="price">${eur(P.igPlus)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Douze publications dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn line" href="/contact/">Choisir Plus</a></div>
