@@ -88,7 +88,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <link rel="icon" href="/favicon.svg?v=${assetVersion('favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${assetVersion('apple-touch-icon.png')}">
 <link rel="manifest" href="/site.webmanifest?v=${assetVersion('site.webmanifest')}">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${assetVersion('site.css')}">
 <meta name="theme-color" content="#F5F0E6">
 <meta property="og:type" content="${ogType}">
