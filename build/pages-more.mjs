@@ -6,8 +6,16 @@ import { MORE_ARTICLES } from './articles.mjs';
 const SECTORS = [
   {
     slug: 'restaurants-et-cafes', reads: ['instagram-restaurant-paris', 'avis-google-commerce', 'fiche-google-maps-commerce-paris'], name: 'Restaurants et cafés', image: 'secteur-restaurants',
-    title: 'Instagram et Google Maps pour restaurants et cafés à Paris',
-    description: `Présence en ligne pour restaurants, cafés et bistrots parisiens : photos de plats, Instagram, carte en ligne, fiche Google Maps et réservations. Dès ${eur(P.maps)}.`,
+    title: 'Site internet et Instagram pour restaurant à Paris',
+    extra: `<section class="sec" id="site-restaurant"><div class="wrap"><div class="split">
+  <div class="rv"><p class="kicker">Site internet pour restaurant</p><h2 class="h2">Ce qu'un site de restaurant <span class="accent">doit</span> montrer.</h2>
+  <p class="lead">Un client qui hésite entre deux adresses regarde la carte, les horaires et les photos, sur son téléphone, en marchant. La création de site internet pour restaurant tient en peu de choses, bien faites.</p>
+  ${ticks(['La carte en vraie page, lisible sur téléphone et visible sur Google (pas un PDF)', 'Les horaires, services et jours de fermeture, tenus à jour', 'Le lien de réservation de votre outil actuel, en un clic', 'Le plan d\'accès et le lien vers votre fiche Google Maps', 'Des photos des plats, de la salle et de la terrasse, prises chez vous', 'Un site léger qui s\'affiche vite, même avec une mauvaise connexion'])}
+  <p>Le détail de l'offre est sur la page <a href="/site-internet/">création de site internet à Paris</a>.</p></div>
+  <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Community manager pour restaurant</h2>
+  <p>Sur Instagram, un restaurant n'a pas besoin de suivre les tendances : des plats photographiés avant le service, l'équipe, l'ardoise du jour en stories et une bio avec l'adresse et le lien de réservation suffisent. Je m'en occupe comme <a href="/instagram/">community manager à Paris</a>, au rythme qui vous convient, et je relie le compte à votre <a href="/google-maps/">fiche Google My Business</a>.</p></div>
+</div></div></section>`,
+    description: `Restaurants, cafés et bistrots à Paris : site internet avec carte en ligne, Instagram, fiche Google Maps et réservations. Dès ${eur(P.maps)}.`,
     h1: 'Pour les restaurants et cafés : <span class="accent">remplir la salle</span> en semaine.',
     lede: 'Le samedi soir se remplit tout seul. Le mardi midi, beaucoup moins. Une fiche Google soignée, une carte lisible sur téléphone et un Instagram qui donne faim font la différence.',
     problems: ['La carte en ligne est un PDF illisible sur téléphone, ou n\'existe pas', 'Les photos Google ont été postées par des clients, de nuit, au flash', 'Les horaires changent mais pas sur Google : des clients trouvent porte close', 'L\'Instagram montre surtout des plats d\'il y a deux ans'],
@@ -26,8 +34,16 @@ const SECTORS = [
   },
   {
     slug: 'beaute-et-bien-etre', reads: ['avis-google-commerce', 'fiche-google-maps-commerce-paris', 'prix-community-manager-paris'], name: 'Beauté et bien-être', image: 'secteur-beaute',
-    title: 'Instagram et Google Maps pour salons et instituts à Paris',
-    description: `Salons de coiffure, barbiers, instituts, ongleries, praticiens : Instagram, fiche Google Maps et site pour un agenda plein et des avis qui rassurent. Dès ${eur(P.maps)}.`,
+    title: 'Site internet et Instagram pour coiffeur et institut, Paris',
+    extra: `<section class="sec" id="site-coiffeur"><div class="wrap"><div class="split">
+  <div class="rv"><p class="kicker">Site internet pour coiffeur et institut</p><h2 class="h2">Un site qui <span class="accent">remplit l'agenda</span>.</h2>
+  <p class="lead">La création de site internet pour un coiffeur ou un institut de beauté sert surtout à rassurer et à faire réserver : on y vient pour voir le travail, les prix et le bouton de rendez-vous.</p>
+  ${ticks(['Les prestations et leurs prix, clairs et à jour', 'Le lien vers votre outil de réservation (Planity ou autre), visible partout', 'Des photos du salon, de l\'équipe et des réalisations, avec l\'accord des clients', 'Le plan d\'accès et le lien vers votre fiche Google Maps', 'Des pages rapides, pensées pour le téléphone'])}
+  <p>Voir l'offre de <a href="/site-internet/">création de site internet à Paris</a>, et la <a href="/google-maps/">fiche Google My Business</a> qui l'accompagne.</p></div>
+  <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Instagram, Google et site : <span class="accent">le même message</span></h2>
+  <p>Votre Instagram montre le travail, votre fiche Google rassure avec les avis, et votre site donne les prix et le bouton de réservation. Les trois renvoient vers le même agenda. Je tiens l'Instagram comme <a href="/instagram/">community manager à Paris</a>, et je relie chaque lien à votre outil de rendez-vous.</p></div>
+</div></div></section>`,
+    description: `Coiffeurs, barbiers, instituts, ongleries : site internet, Instagram et fiche Google Maps pour un agenda plein et des avis qui rassurent. Dès ${eur(P.maps)}.`,
     h1: 'Pour la beauté et le bien-être : <span class="accent">un agenda plein</span>, des avis qui rassurent.',
     lede: 'Avant de confier ses cheveux ou sa peau à quelqu\'un, on regarde les avis et les photos. Votre fiche Google et votre Instagram sont votre portfolio, et votre salle d\'attente.',
     problems: ['Les réalisations ne sont pas montrées, ou mal éclairées', 'Peu d\'avis, ou des avis sans réponse', 'Le lien de prise de rendez-vous est difficile à trouver', 'Les prestations et les prix ne sont pas clairs en ligne'],
@@ -56,6 +72,7 @@ ${phero({ crumbs: [[s.name, p]], kicker: s.name + ' · Paris', h1: s.h1, lede: s
   <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Ce que je vois <span class="accent">souvent</span></h2>${ticks(s.problems)}
   <h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-top:36px">Ce que je mets en place</h2>${ticks(s.plan)}</div>
 </div></div></section>
+${s.extra || ''}
 <section class="sec band"><div class="wrap">
   <div class="sec-head rv"><div><p class="kicker">Par où commencer</p><h2>Trois portes d'entrée, <span class="accent">un seul</span> interlocuteur.</h2></div><p>Vous pouvez commencer petit et ajouter le reste plus tard. Tout est pensé pour aller ensemble.</p></div>
   <div class="plans">
@@ -77,12 +94,16 @@ ${ctaBand()}`;
 const FIRST_ARTICLES = [
   {
     slug: 'prix-community-manager-paris', image: 'journal-prix', date: '2026-12-16',
-    title: 'Combien coûte un community manager pour un commerce à Paris ?',
-    seoTitle: 'Prix d\'un community manager à Paris : guide 2027',
-    description: 'Freelance, agence, abonnement : combien coûte la gestion d\'un compte Instagram pour un commerce parisien, ce qui est compris, et comment comparer les offres.',
+    title: 'Tarif d\'un community manager à Paris : combien ça coûte ?', modified: '2026-12-17',
+    seoTitle: 'Tarif community manager à Paris : les prix en 2027',
+    description: 'Tarif d\'un community manager à Paris : freelance, agence ou abonnement, combien ça coûte par mois, ce qui est compris et comment comparer.',
     excerpt: 'Freelances, agences, abonnements : les vrais prix, ce qu\'ils comprennent, et les pièges à éviter.',
     body: `
 <p class="lead">C'est la première question que me posent les commerçants, souvent avec un peu d'appréhension. Voici les ordres de grandeur du marché, relevés en décembre 2026, pour comparer en connaissance de cause.</p>
+<h2>Combien coûte un community manager par mois ?</h2>
+<p>Pour un commerce, comptez en général entre 300 et 800 € par mois avec un freelance (quatre à huit publications), et de 900 à 3 000 € par mois avec une agence. Chez moi : ${eur(P.igEssentiel)} par mois pour huit publications et des stories chaque semaine, ou ${eur(P.igPlus)} avec une séance photo mensuelle, sans engagement.</p>
+<h2>Combien coûte un community manager freelance ?</h2>
+<p>Sur les plateformes comme Codeur, le tarif journalier moyen d'un freelance Instagram tourne autour de 130 €. En forfait mensuel, la fourchette habituelle est de 300 à 800 €. Le détail, et ce qu'il faut comparer, est ci-dessous.</p>
 <h2>Les trois façons de déléguer son Instagram</h2>
 <h3>1. Un freelance</h3>
 <p>C'est l'option la plus répandue. Sur les plateformes comme Codeur, le tarif journalier moyen d'un freelance Instagram tourne autour de 130 €, et les forfaits mensuels de community management se situent généralement entre 300 et 800 € par mois pour quatre à huit publications. La qualité varie énormément d'une personne à l'autre, et le travail se fait le plus souvent à distance, à partir de vos propres photos.</p>
@@ -104,24 +125,35 @@ const FIRST_ARTICLES = [
 <tr><td>Essentiel</td><td>8 publications + stories chaque semaine, point mensuel</td><td>${eur(P.igEssentiel)}/mois</td></tr>
 <tr><td>Plus</td><td>12 publications dont reels, séance photo mensuelle, commentaires</td><td>${eur(P.igPlus)}/mois</td></tr>
 </tbody></table>
-<p>Sans engagement, TVA non applicable : ce sont les prix que vous payez. Le détail est sur la page <a href="/tarifs/">Tarifs</a>.</p>
+<p>Sans engagement, TVA non applicable : ce sont les prix que vous payez. Le détail est sur la page <a href="/instagram/">community manager à Paris</a> et sur la page <a href="/tarifs/">Tarifs</a>.</p>
 <p class="note">Sources : tarifs publics relevés en décembre 2026 sur Codeur (tarifs des freelances Instagram), La Fabrique du Net (tarifs des community managers en 2026) et les sites d'agences parisiennes. Ces ordres de grandeur évoluent : vérifiez toujours le devis final.</p>`,
   },
   {
     slug: 'fiche-google-maps-commerce-paris', image: 'journal-maps', date: '2026-12-16',
-    title: 'Fiche Google Maps : le guide pour les commerces parisiens',
-    seoTitle: 'Fiche Google Maps pour commerce : le guide (Paris)',
-    description: 'Créer, revendiquer et optimiser la fiche Google Maps (Google Business Profile) de votre commerce à Paris : catégories, photos, horaires, avis, erreurs à éviter.',
+    title: 'Fiche Google My Business : le guide pour les commerces', modified: '2026-12-17',
+    seoTitle: 'Fiche Google My Business : le guide pour commerces (2027)',
+    faq: [
+      ['Comment créer une fiche Google My Business ?', 'Connectez-vous à Google Business Profile avec un compte Google, ajoutez votre établissement (nom exact, catégorie, adresse, téléphone, site), puis validez la vérification demandée par Google : vidéo, téléphone ou courrier. La fiche apparaît ensuite sur Google Maps et dans la recherche.'],
+      ['Comment accéder à sa fiche Google My Business ?', 'Connectez-vous avec le compte Google qui gère la fiche, puis cherchez le nom de votre commerce sur Google : le panneau de gestion s\'affiche au-dessus des résultats. Si vous voyez « Vous êtes le propriétaire de cet établissement ? », la fiche n\'est pas encore à vous et il faut la revendiquer.'],
+      ['Comment optimiser sa fiche Google My Business ?', 'Choisissez une catégorie principale précise, tenez les horaires à jour, ajoutez des photos récentes prises de jour, demandez des avis et répondez à chacun, et reliez la fiche à votre site et à votre réservation.'],
+    ],
+    description: 'Créer, revendiquer et optimiser votre fiche Google My Business (Google Business Profile) : catégories, photos, horaires, avis. Le guide pour commerces.',
     excerpt: 'Catégories, photos, horaires, avis : la check-list pour apparaître quand on cherche « près de moi ».',
     body: `
-<p class="lead">Pour un commerce de quartier, la fiche Google Maps (officiellement « Google Business Profile ») est souvent plus consultée que le site internet. C'est elle qui s'affiche quand on cherche « fleuriste près de moi » ou « café Paris 11 ». Voici comment la rendre impeccable.</p>
-<h2>1. Vérifier que la fiche est bien à vous</h2>
-<p>Beaucoup de fiches ont été créées automatiquement par Google, ou par un ancien propriétaire. Recherchez votre commerce sur Google Maps : si le lien « Vous êtes le propriétaire de cet établissement ? » apparaît, la fiche n'est pas encore à vous. La revendication passe par une vérification (vidéo, téléphone ou courrier selon les cas).</p>
-<h2>2. Choisir les bonnes catégories</h2>
+<p class="lead">Pour un commerce de quartier, la fiche Google My Business (rebaptisée « Google Business Profile », visible sur Google Maps) est souvent plus consultée que le site internet. C'est elle qui s'affiche quand on cherche « fleuriste près de moi » ou « café Paris 11 ». Voici comment la créer, y accéder et la rendre impeccable.</p>
+<h2>Comment créer une fiche Google My Business ?</h2>
+<p>Connectez-vous à Google Business Profile avec un compte Google, ajoutez votre établissement (nom exact, catégorie, adresse, téléphone, site), puis validez la vérification demandée par Google : vidéo, téléphone ou courrier. La fiche apparaît ensuite sur Google Maps et dans la recherche.</p>
+<p>Avant de créer quoi que ce soit, cherchez votre commerce sur Google Maps : beaucoup de fiches existent déjà, créées automatiquement par Google ou par un ancien propriétaire. Dans ce cas, on ne crée pas une seconde fiche, on revendique celle qui existe.</p>
+<h2>Comment accéder à sa fiche Google My Business ?</h2>
+<p>Connectez-vous avec le compte Google qui gère la fiche, puis cherchez le nom de votre commerce sur Google : le panneau de gestion s'affiche au-dessus des résultats. Si vous voyez le lien « Vous êtes le propriétaire de cet établissement ? », la fiche n'est pas encore à vous.</p>
+<p>La revendication passe par une vérification (vidéo, téléphone ou courrier selon les cas). Si un ancien prestataire ou un ancien gérant a gardé l'accès, la même démarche permet de demander la propriété.</p>
+<h2>Comment optimiser sa fiche Google My Business ?</h2>
+<p>Choisissez une catégorie principale précise, tenez les horaires à jour, ajoutez des photos récentes prises de jour, demandez des avis et répondez à chacun, et reliez la fiche à votre site et à votre réservation. Le détail, point par point :</p>
+<h3>1. Choisir les bonnes catégories</h3>
 <p>La catégorie principale est le réglage le plus important. Soyez précis : « Boulangerie » plutôt que « Magasin d'alimentation », « Bar à vin » plutôt que « Bar ». Ajoutez ensuite quelques catégories secondaires réellement pertinentes, pas plus.</p>
-<h2>3. Des horaires exacts, toujours</h2>
+<h3>2. Des horaires exacts, toujours</h3>
 <p>Rien n'agace plus qu'une porte close à l'heure indiquée ouverte. Renseignez les horaires habituels, puis les horaires exceptionnels : jours fériés, vacances d'août, inventaire.</p>
-<h2>4. Des photos récentes, prises de jour</h2>
+<h3>3. Des photos récentes, prises de jour</h3>
 <ul>
 <li>La façade, pour qu'on vous reconnaisse depuis le trottoir</li>
 <li>L'intérieur, sous plusieurs angles</li>
@@ -129,9 +161,9 @@ const FIRST_ARTICLES = [
 <li>L'équipe au travail, si elle est d'accord</li>
 </ul>
 <p>Ajoutez-en quelques-unes chaque mois : une fiche active inspire confiance, aux clients comme à Google.</p>
-<h2>5. Les avis : demander, répondre, ne jamais acheter</h2>
+<h3>4. Les avis : demander, répondre, ne jamais acheter</h3>
 <p>Les avis récents comptent beaucoup. Demandez-les au bon moment (à la caisse, après une prestation) avec un QR code ou un lien court. Répondez à chacun, y compris aux critiques, calmement et sans vous justifier à l'excès. Acheter de faux avis ou en offrir une contrepartie est interdit, et sanctionné par la DGCCRF comme par Google.</p>
-<h2>6. Relier la fiche à tout le reste</h2>
+<h3>5. Relier la fiche à tout le reste</h3>
 <p>Lien vers votre site, menu ou catalogue, lien de réservation, et la même adresse, le même nom et le même téléphone partout (site, Instagram, Pages Jaunes). Cette cohérence aide Google à vous faire confiance.</p>
 <h2>Les erreurs les plus fréquentes</h2>
 <ul>
@@ -140,7 +172,7 @@ const FIRST_ARTICLES = [
 <li>Oublier de mettre à jour les horaires pendant les vacances.</li>
 <li>Ne jamais répondre aux avis.</li>
 </ul>
-<p>Vous préférez déléguer ? Je crée ou reprends votre fiche, la complète et vous laisse un QR code d'avis pour le comptoir, à partir de ${eur(P.maps)}. <a href="/google-maps/">En savoir plus</a>.</p>`,
+<p>Vous préférez déléguer ? Je crée ou reprends votre fiche, la complète et vous laisse un QR code d'avis pour le comptoir, à partir de ${eur(P.maps)}. Voir la <a href="/google-maps/">création de fiche Google My Business à Paris</a>.</p>`,
   },
 ];
 
@@ -182,7 +214,7 @@ ${ctaBand()}`;
   return {
     path: p, html: page({
       path: p, ogType: 'article', ogImage: { url: imgUrl(a.image), w: 1600, h: 900, alt: a.title }, crumbs: [['Journal', '/journal/'], [a.title, p]], title: a.seoTitle, description: a.description, body,
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, inLanguage: 'fr-FR', author: { '@type': 'Person', name: LEGAL.owner, url: SITE + '/a-propos/' }, publisher: { '@id': SITE + '/#business' }, mainEntityOfPage: SITE + p, image: imgUrl(a.image), isPartOf: { '@id': SITE + '/journal/#blog' } }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.modified || a.date, inLanguage: 'fr-FR', author: { '@type': 'Person', name: LEGAL.owner, url: SITE + '/a-propos/' }, publisher: { '@id': SITE + '/#business' }, mainEntityOfPage: SITE + p, image: imgUrl(a.image), isPartOf: { '@id': SITE + '/journal/#blog' } }, ...(a.faq ? [faqLd(a.faq)] : [])],
     }),
   };
 });

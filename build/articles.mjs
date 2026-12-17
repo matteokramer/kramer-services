@@ -8,7 +8,7 @@ export const MORE_ARTICLES = [
     slug: 'par-quoi-commencer-instagram-site-google-maps', image: 'bandeau-rue', date: '2026-12-17',
     title: 'Instagram, site internet ou Google Maps : par quoi commencer ?',
     seoTitle: 'Instagram, site ou Google Maps : par quoi commencer ?',
-    description: 'Petit commerce à Paris avec un budget limité : faut-il commencer par la fiche Google Maps, Instagram ou un site vitrine ? Le bon ordre, selon votre activité.',
+    description: 'Petit commerce à Paris, petit budget : commencer par la fiche Google Maps, Instagram ou un site vitrine ? Le bon ordre, selon votre activité.',
     excerpt: 'Budget serré, peu de temps : le bon ordre pour exister en ligne, selon votre type de commerce.',
     related: ['fiche-google-maps-commerce-paris', 'creation-site-vitrine-paris-prix', 'instagram-restaurant-paris'],
     body: `
@@ -35,12 +35,14 @@ export const MORE_ARTICLES = [
   {
     slug: 'creation-site-vitrine-paris-prix', image: 'service-site', date: '2026-12-17',
     title: 'Combien coûte un site vitrine pour un commerce à Paris ?',
-    seoTitle: 'Prix d\'un site vitrine à Paris pour un commerce (2027)',
+    seoTitle: 'Prix d\'un site vitrine : combien ça coûte à Paris ? (2027)', modified: '2026-12-17',
     description: 'Créateur de site, freelance, agence ou site loué à l\'abonnement : ce que coûte vraiment un site vitrine de commerce à Paris, frais annuels compris.',
     excerpt: 'Site loué, freelance, agence : les vrais coûts, la première année et les suivantes.',
     related: ['nom-de-domaine-commerce', 'par-quoi-commencer-instagram-site-google-maps', 'prix-community-manager-paris'],
     body: `
 <p class="lead">« Combien pour un site ? » La réponse honnête est : ça dépend surtout de qui le fait, de qui en est propriétaire, et de ce que vous paierez chaque année ensuite. Voici comment s'y retrouver.</p>
+<h2>Combien coûte un site vitrine ?</h2>
+<p>En résumé : quelques dizaines d'euros par mois si vous le faites vous-même avec un créateur de site, de quelques centaines à quelques milliers d'euros en forfait avec un freelance, et davantage avec une agence. Ajoutez chaque année le nom de domaine et, selon les cas, l'hébergement et les mises à jour. Chez moi, un site vitrine de trois à cinq pages coûte à partir de ${eur(P.site)}, payé une fois.</p>
 <h2>Les quatre façons d'avoir un site</h2>
 <h3>1. Le faire soi-même avec un créateur de site</h3>
 <p>Les outils grand public (Wix, Squarespace, Shopify pour la vente, etc.) fonctionnent à l'abonnement mensuel ou annuel, de l'ordre de quelques dizaines d'euros par mois selon la formule. C'est la solution la moins chère en argent, la plus chère en temps : textes, photos, mise en page et référencement restent à votre charge. Et le site n'existe que tant que l'abonnement est payé.</p>
@@ -67,7 +69,7 @@ export const MORE_ARTICLES = [
 <li>Le site est-il rapide sur téléphone ?</li>
 </ul>
 <h2>Notre prix, pour comparer</h2>
-<p>Un site vitrine de trois à cinq pages, design sur mesure, photos faites chez vous, textes, mentions légales et hébergement la première année : à partir de ${eur(P.site)}, payé une fois. Le site et le domaine sont à vous. L'entretien (horaires, carte, vérifications) est optionnel, à ${eur(P.siteMonthly)} par mois. Détails sur la page <a href="/site-internet/">Site internet</a>.</p>
+<p>Un site vitrine de trois à cinq pages, design sur mesure, photos faites chez vous, textes, mentions légales et hébergement la première année : à partir de ${eur(P.site)}, payé une fois. Le site et le domaine sont à vous. L'entretien (horaires, carte, vérifications) est optionnel, à ${eur(P.siteMonthly)} par mois. Détails sur la page <a href="/site-internet/">création de site internet à Paris</a>.</p>
 <p class="note">Les prix du marché cités sont des ordres de grandeur relevés en décembre 2026. Ils varient selon les prestataires : demandez toujours un devis écrit et détaillé.</p>`,
   },
   {
@@ -112,8 +114,8 @@ export const MORE_ARTICLES = [
   },
   {
     slug: 'avis-google-commerce', image: 'service-maps', date: '2026-12-17',
-    title: 'Avis Google : comment en obtenir plus, sans enfreindre les règles',
-    seoTitle: 'Avis Google : en obtenir plus, légalement (commerces)',
+    title: 'Comment avoir plus d\'avis Google (légalement) ?', modified: '2026-12-17',
+    seoTitle: 'Comment avoir plus d\'avis Google (légalement) ?',
     description: 'Demander des avis Google au bon moment, répondre aux avis négatifs, ce qui est interdit (faux avis, avis rémunérés) : le guide pour les commerces à Paris.',
     excerpt: 'Demander au bon moment, répondre aux critiques, et ce qui est interdit par la loi.',
     related: ['fiche-google-maps-commerce-paris', 'instagram-restaurant-paris', 'par-quoi-commencer-instagram-site-google-maps'],
