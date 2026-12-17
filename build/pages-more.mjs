@@ -1,10 +1,11 @@
 import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, ORG } from './layout.mjs';
 import { PRICES as P, eur, SITE, LEGAL, NAME } from './config.mjs';
+import { MORE_ARTICLES } from './articles.mjs';
 
 // ---------- Sector pages ----------
 const SECTORS = [
   {
-    slug: 'restaurants-et-cafes', name: 'Restaurants et cafés', image: 'secteur-restaurants',
+    slug: 'restaurants-et-cafes', reads: ['instagram-restaurant-paris', 'avis-google-commerce', 'fiche-google-maps-commerce-paris'], name: 'Restaurants et cafés', image: 'secteur-restaurants',
     title: 'Instagram et Google Maps pour restaurants et cafés à Paris',
     description: `Présence en ligne pour restaurants, cafés et bistrots parisiens : photos de plats, Instagram, carte en ligne, fiche Google Maps et réservations. Dès ${eur(P.maps)}.`,
     h1: 'Pour les restaurants et cafés : <span class="accent">remplir la salle</span> en semaine.',
@@ -14,9 +15,9 @@ const SECTORS = [
     faq: [['Pouvez-vous mettre ma carte en ligne et la tenir à jour ?', `Oui. Je l'intègre au site sous forme de vraie page (pas un PDF), lisible sur téléphone et visible sur Google. Avec l'entretien à ${eur(P.siteMonthly)}/mois, vous m'envoyez la nouvelle carte et elle est en ligne dans la journée.`], ['Vous faites les photos des plats ?', 'Oui, sur place, à la lumière du jour, en général avant le service. Je photographie aussi la salle, l\'équipe et la terrasse.'], ['Et les réservations ?', 'Je relie votre fiche Google, votre site et votre Instagram à votre outil de réservation actuel (TheFork, Zenchef, téléphone…). Je ne vends pas de logiciel de réservation.']],
   },
   {
-    slug: 'boutiques-et-createurs', name: 'Boutiques et créateurs', image: 'secteur-boutiques',
+    slug: 'boutiques-et-createurs', reads: ['instagram-boutique-paris', 'creation-site-vitrine-paris-prix', 'par-quoi-commencer-instagram-site-google-maps'], name: 'Boutiques et créateurs', image: 'secteur-boutiques',
     title: 'Instagram et site pour boutiques et créateurs à Paris',
-    description: `Boutiques de créateurs, concept stores, caves, librairies, fleuristes : Instagram, site vitrine et Google Maps pour faire venir les clients en magasin. Dès ${eur(P.maps)}.`,
+    description: `Créateurs, concept stores, caves, librairies, fleuristes : Instagram, site vitrine et Google Maps pour faire venir les clients en boutique. Dès ${eur(P.maps)}.`,
     h1: 'Pour les boutiques : <span class="accent">montrer les nouveautés</span> avant qu\'elles partent.',
     lede: 'Vos plus belles pièces partent parfois avant d\'avoir été vues. Un Instagram régulier et une vitrine en ligne soignée donnent aux clients une raison de passer cette semaine.',
     problems: ['Les arrivages ne sont visibles qu\'en boutique', 'Le compte Instagram est irrégulier, faute de temps entre deux clients', 'Le site, s\'il existe, n\'a pas bougé depuis l\'ouverture', 'Les touristes et les nouveaux habitants ne vous trouvent pas sur Google'],
@@ -24,7 +25,7 @@ const SECTORS = [
     faq: [['Pouvez-vous faire un site e-commerce ?', 'Je fais des sites vitrines, pas de boutique en ligne avec paiement. Si vous vendez déjà en ligne (Shopify, Etsy…), je relie votre site vitrine et votre Instagram à votre boutique existante.'], ['À quelle fréquence faut-il publier ?', 'Pour une boutique, deux publications par semaine et quelques stories suffisent largement, si elles sont belles et régulières. C\'est la formule Essentiel.'], ['Vous parlez anglais ?', 'Oui. Je peux rédiger vos publications et votre site en français et en anglais, utile dans les quartiers touristiques.']],
   },
   {
-    slug: 'beaute-et-bien-etre', name: 'Beauté et bien-être', image: 'secteur-beaute',
+    slug: 'beaute-et-bien-etre', reads: ['avis-google-commerce', 'fiche-google-maps-commerce-paris', 'prix-community-manager-paris'], name: 'Beauté et bien-être', image: 'secteur-beaute',
     title: 'Instagram et Google Maps pour salons et instituts à Paris',
     description: `Salons de coiffure, barbiers, instituts, ongleries, praticiens : Instagram, fiche Google Maps et site pour un agenda plein et des avis qui rassurent. Dès ${eur(P.maps)}.`,
     h1: 'Pour la beauté et le bien-être : <span class="accent">un agenda plein</span>, des avis qui rassurent.',
@@ -34,9 +35,9 @@ const SECTORS = [
     faq: [['Comment montrer des avant/après sans gêner mes clientes ?', 'Toujours avec leur accord écrit, et souvent sans visage : une nuque, des mains, une coupe de dos suffisent. Je vous fournis un petit formulaire d\'autorisation.'], ['Vous connectez Planity ou mon outil de réservation ?', 'Oui, je relie votre outil de réservation existant à Google, Instagram et au site. Je ne revends pas de logiciel.'], ['Combien d\'avis faut-il ?', 'Il n\'y a pas de chiffre magique, mais des avis récents et réguliers comptent plus qu\'un gros total ancien. Le QR code au comptoir et un message après le rendez-vous suffisent souvent.']],
   },
   {
-    slug: 'artisans-et-commerces-de-quartier', name: 'Artisans et commerces de quartier', image: 'secteur-artisans',
+    slug: 'artisans-et-commerces-de-quartier', reads: ['par-quoi-commencer-instagram-site-google-maps', 'fiche-google-maps-commerce-paris', 'nom-de-domaine-commerce'], name: 'Artisans et commerces de quartier', image: 'secteur-artisans',
     title: 'Google Maps et Instagram pour artisans à Paris',
-    description: `Boulangers, fleuristes, cavistes, fromagers, cordonniers, ateliers : rendre votre savoir-faire visible sur Google Maps, Instagram et un site à votre nom. Dès ${eur(P.maps)}.`,
+    description: `Boulangers, fleuristes, cavistes, fromagers, ateliers : rendre votre savoir-faire visible sur Google Maps, Instagram et un site à votre nom. Dès ${eur(P.maps)}.`,
     h1: 'Pour les artisans : <span class="accent">le savoir-faire</span>, enfin visible.',
     lede: 'Votre métier se voit dans les gestes, les matières et le temps passé. C\'est exactement ce qui fonctionne en photo, et ce que vos voisins ne connaissent pas encore.',
     problems: ['Le travail se fait à l\'atelier, loin des regards', 'La fiche Google est incomplète ou tenue par quelqu\'un d\'autre', 'Le téléphone sonne pour demander les horaires', 'Pas de temps pour les réseaux entre la production et la vente'],
@@ -67,12 +68,13 @@ ${phero({ crumbs: [[s.name, p]], kicker: s.name + ' · Paris', h1: s.h1, lede: s
   <div class="sec-head rv"><div><p class="kicker">Questions fréquentes</p><h2>${s.name} : <span class="accent">vos questions</span></h2></div></div>
   ${faqHtml(s.faq)}
 </div></section>
+${readsHtml(s.reads)}
 ${ctaBand()}`;
   return { path: p, html: page({ path: p, title: s.title, description: s.description, body, crumbs: [[s.name, p]], jsonld: [ORG, faqLd(s.faq)] }) };
 });
 
 // ---------- Journal ----------
-const ARTICLES = [
+const FIRST_ARTICLES = [
   {
     slug: 'prix-community-manager-paris', image: 'journal-prix', date: '2026-12-16',
     title: 'Combien coûte un community manager pour un commerce à Paris ?',
@@ -142,6 +144,17 @@ const ARTICLES = [
   },
 ];
 
+// Newest first
+const ARTICLES = [...MORE_ARTICLES, ...FIRST_ARTICLES.map(a => ({ ...a, related: a.related || (a.slug === 'prix-community-manager-paris' ? ['instagram-restaurant-paris', 'instagram-boutique-paris', 'creation-site-vitrine-paris-prix'] : ['avis-google-commerce', 'par-quoi-commencer-instagram-site-google-maps', 'instagram-restaurant-paris']) }))];
+const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
+const imgUrl = name => `${SITE}/images/${name}.jpg`;
+
+// "À lire" links, used on service and sector pages
+export const readsHtml = (slugs, title = 'À lire <span class="accent">aussi</span>') => `<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Journal</p><h2>${title}</h2></div></div>
+  <div class="reads">${slugs.map(s => bySlug[s]).filter(Boolean).map(a => `<a class="rv" href="/journal/${a.slug}/"><small>Guide</small>${a.title}</a>`).join('')}</div>
+</div></section>`;
+
 export function journal() {
   const body = `
 ${phero({ crumbs: [['Journal', '/journal/']], kicker: 'Journal', h1: 'Conseils <span class="accent">de comptoir</span>.', lede: 'Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.' })}
@@ -149,23 +162,27 @@ ${phero({ crumbs: [['Journal', '/journal/']], kicker: 'Journal', h1: 'Conseils <
 ${ARTICLES.map(a => `<a class="post rv" href="/journal/${a.slug}/"><div class="post-img">${img(a.image, { sizes: '(max-width:760px) 100vw, 50vw' })}</div><h3>${a.title}</h3><p>${a.excerpt}</p></a>`).join('\n')}
 </div></div></section>
 ${ctaBand()}`;
-  return { path: '/journal/', html: page({ path: '/journal/', crumbs: [['Journal', '/journal/']], title: 'Journal · conseils pour commerçants · Kramer Services', description: 'Guides pratiques pour les commerces parisiens : prix d\'un community manager, fiche Google Maps, site vitrine.', body, jsonld: [ORG] }) };
+  return { path: '/journal/', html: page({ path: '/journal/', crumbs: [['Journal', '/journal/']], title: 'Journal · conseils pour commerçants · Kramer Services', description: 'Guides pratiques pour les commerces parisiens : Instagram, site vitrine, fiche Google Maps, avis Google, prix et nom de domaine.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/journal/#blog', name: 'Journal Kramer Services', url: SITE + '/journal/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#business' }, blogPost: ARTICLES.map(a => ({ '@type': 'BlogPosting', headline: a.title, url: `${SITE}/journal/${a.slug}/`, datePublished: a.date, image: imgUrl(a.image) })) }] }) };
 }
 
 export const articlePages = () => ARTICLES.map(a => {
   const p = `/journal/${a.slug}/`;
   const d = new Date(a.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const body = `
+<div class="read-progress" aria-hidden="true"></div>
 ${phero({ crumbs: [['Journal', '/journal/'], [a.title, p]], kicker: 'Journal', h1: a.title, extra: `<p class="article-meta">Par Matteo Kramer · ${d}</p>` })}
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="article-cover">${img(a.image, { eager: true, sizes: '100vw' })}</div>
   <article class="prose" style="margin:0 auto">${a.body}</article>
+  <aside class="related" aria-label="Articles liés"><h2>À lire <span class="accent">ensuite</span></h2><div class="posts">
+  ${(a.related || []).map(r => bySlug[r]).filter(Boolean).map(r => `<a class="post rv" href="/journal/${r.slug}/"><div class="post-img">${img(r.image, { sizes: '(max-width:860px) 100vw, 33vw', alt: '' })}</div><h3>${r.title}</h3><p>${r.excerpt}</p></a>`).join('')}
+  </div></aside>
 </div></section>
 ${ctaBand()}`;
   return {
     path: p, html: page({
-      path: p, ogType: 'article', crumbs: [['Journal', '/journal/'], [a.title, p]], title: a.seoTitle, description: a.description, body,
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, inLanguage: 'fr-FR', author: { '@type': 'Person', name: LEGAL.owner, url: SITE + '/a-propos/' }, publisher: { '@id': SITE + '/#business' }, mainEntityOfPage: SITE + p, image: SITE + '/og-image.png' }],
+      path: p, ogType: 'article', ogImage: { url: imgUrl(a.image), w: 1600, h: 900, alt: a.title }, crumbs: [['Journal', '/journal/'], [a.title, p]], title: a.seoTitle, description: a.description, body,
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, inLanguage: 'fr-FR', author: { '@type': 'Person', name: LEGAL.owner, url: SITE + '/a-propos/' }, publisher: { '@id': SITE + '/#business' }, mainEntityOfPage: SITE + p, image: imgUrl(a.image), isPartOf: { '@id': SITE + '/journal/#blog' } }],
     }),
   };
 });

@@ -1,7 +1,12 @@
-import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, phone, ORG } from './layout.mjs';
+import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, phone, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
 import { PRICES as P, eur, SITE, PHONE } from './config.mjs';
+import { readsHtml } from './pages-more.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const QUARTIERS = ['Le Marais', 'Montmartre', 'Batignolles', 'Canal Saint-Martin', 'Belleville', 'Oberkampf', 'Saint-Germain', 'Butte-aux-Cailles', 'Bastille', 'Pigalle', 'Charonne', 'Vincennes', 'Montreuil', 'Boulogne'];
+
+const QUARTIERS_PAR_ARR = ['Louvre, Les Halles, Palais-Royal', 'Sentier, Montorgueil, Bourse', 'Haut-Marais, Arts-et-Métiers', 'Marais, Île Saint-Louis, Beaubourg', 'Quartier latin, Mouffetard, Jardin des Plantes', 'Saint-Germain-des-Prés, Odéon', 'Gros-Caillou, rue Cler', 'Madeleine, Europe', 'Martyrs, Grands Boulevards', 'Canal Saint-Martin, Faubourg Saint-Denis', 'Oberkampf, Bastille, Charonne', 'Aligre, Bercy, Daumesnil', 'Butte-aux-Cailles, Gobelins', 'Montparnasse, Daguerre, Alésia', 'Commerce, Convention, Vaugirard', 'Passy, Auteuil', 'Batignolles, Ternes, Épinettes', 'Montmartre, Abbesses, Goutte d\'Or', 'Buttes-Chaumont, La Villette', 'Belleville, Ménilmontant, Gambetta'];
 
 const dish = (name, href, price, desc, unit = '') =>
   `<div class="dish"><div class="dish-line"><a class="dish-name" href="${href}">${name}</a><span class="dish-dots"></span><span class="dish-price"><small>dès</small>${eur(price)}${unit}</span></div><p class="dish-desc">${desc}</p></div>`;
@@ -126,7 +131,7 @@ ${ctaBand()}
 }
 
 // ---------- Service page helper ----------
-function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '' }) {
+function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '', reads = null }) {
   const body = `
 ${phero({ crumbs: [[serviceName, path]], kicker, h1, lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tous les tarifs</a></div>` })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
@@ -139,6 +144,7 @@ ${extra}
   <div class="sec-head rv"><div><p class="kicker">Questions fréquentes</p><h2>${serviceName} : <span class="accent">vos questions</span></h2></div></div>
   ${faqHtml(faq)}
 </div></section>
+${reads ? readsHtml(reads) : ''}
 ${ctaBand()}`;
   return {
     path, html: page({
@@ -178,13 +184,13 @@ export function instagram() {
   return service({
     id: 'instagram', path: '/instagram/', serviceName: 'Gestion Instagram', serviceType: 'Gestion de réseaux sociaux', price: P.igEssentiel,
     title: 'Gestion Instagram pour commerces à Paris · Kramer Services',
-    description: `Community manager pour les commerces parisiens : photos sur place, publications, stories et reels. Mise en place dès ${eur(P.igSetup)}, gestion dès ${eur(P.igEssentiel)}/mois, sans engagement.`,
+    description: `Community manager pour commerces parisiens : photos sur place, posts, stories et reels. Mise en place dès ${eur(P.igSetup)}, gestion dès ${eur(P.igEssentiel)}/mois, sans engagement.`,
     kicker: 'Gestion Instagram · Paris', h1: 'Un Instagram qui <span class="accent">fait venir</span> des clients.',
     lede: 'Je photographie votre commerce, j\'écris les légendes et je publie pour vous, au rythme qui vous convient. Vous gardez votre compte, et vos clients voient enfin ce qu\'ils ratent.',
     image: 'service-instagram',
     intro: '<p class="lead">La plupart des commerces ont un compte Instagram. Peu en font quelque chose, faute de temps. Je m\'en occupe à votre place, avec des photos prises chez vous, pas des images de banque.</p>',
     includes: ['Photos réalisées sur place, à la lumière du jour', 'Publications, stories et reels prêts à publier', 'Légendes en français (et en anglais si besoin)', 'Hashtags et géolocalisation de quartier', 'Un calendrier que vous validez à l\'avance', 'Un point chaque mois, chiffres à l\'appui'],
-    formulas, faq, extra,
+    formulas, faq, extra, reads: ['prix-community-manager-paris', 'instagram-restaurant-paris', 'instagram-boutique-paris'],
   });
 }
 
@@ -205,13 +211,13 @@ export function siteInternet() {
   return service({
     id: 'site', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
     title: 'Création de site vitrine à Paris · Kramer Services',
-    description: `Création de site internet vitrine pour commerces et artisans à Paris : rapide, élégant, à votre nom. Dès ${eur(P.site)}, sans abonnement obligatoire, mentions légales incluses.`,
+    description: `Site internet vitrine pour commerces et artisans à Paris : rapide, élégant, à votre nom. Dès ${eur(P.site)}, sans abonnement, mentions légales incluses.`,
     kicker: 'Site internet · Paris', h1: 'Un site vitrine <span class="accent">qui vous ressemble</span>, et qui vous appartient.',
     lede: 'Trois à cinq pages soignées, pensées pour le téléphone, avec vos horaires, vos photos, votre carte et un bouton pour venir. Livré en deux à trois semaines.',
     image: 'service-site',
     intro: '<p class="lead">Un bon site de commerce répond aux questions avant qu\'on vous appelle : où, quand, combien, comment réserver. Le reste, c\'est de l\'ambiance, et ça compte aussi.</p>',
     includes: ['Trois à cinq pages : accueil, offre ou carte, infos pratiques, contact', 'Design sur mesure, pas un modèle générique', 'Photos professionnelles réalisées sur place', 'Textes rédigés pour vos clients et pour Google', 'Plan d\'accès, bouton d\'appel, lien de réservation', 'Mentions légales et confidentialité', 'Hébergement inclus la première année'],
-    faq, extra,
+    faq, extra, reads: ['creation-site-vitrine-paris-prix', 'nom-de-domaine-commerce', 'par-quoi-commencer-instagram-site-google-maps'],
   });
 }
 
@@ -237,7 +243,7 @@ export function googleMaps() {
     image: 'service-maps',
     intro: '<p class="lead">Sur Google Maps, une fiche complète avec de belles photos et des avis récents reçoit bien plus de demandes d\'itinéraire qu\'une fiche vide. C\'est le plus petit investissement, et souvent le plus rentable.</p>',
     includes: ['Création ou reprise de propriété de la fiche', 'Catégories, services et zone bien choisis', 'Description rédigée avec les mots de votre quartier', 'Photos du lieu, de l\'équipe et des produits', 'Horaires, liens, menu ou réservation', 'QR code d\'avis à poser au comptoir', 'Lien avec votre site et votre Instagram'],
-    faq, extra,
+    faq, extra, reads: ['fiche-google-maps-commerce-paris', 'avis-google-commerce', 'par-quoi-commencer-instagram-site-google-maps'],
   });
 }
 
@@ -344,7 +350,8 @@ ${phero({ crumbs: [['À propos', '/a-propos/']], kicker: 'À propos', h1: 'Un in
   <div class="rv"><p class="kicker">English spoken</p><h2 class="h2">Also <span class="accent">in English</span>.</h2><p class="lead">Running a shop in Paris and more comfortable in English? I work in French and English, and can write your Instagram and website in both.</p><a class="btn ghost" href="/contact/">Get in touch <span class="arr">→</span></a></div>
 </div></div></section>
 ${ctaBand()}`;
-  return { path: '/a-propos/', html: page({ path: '/a-propos/', current: 'a-propos', crumbs: [['À propos', '/a-propos/']], title: 'À propos · Matteo Kramer, Kramer Services, Paris', description: 'Matteo Kramer, fondateur de Kramer Services : Instagram, sites internet et fiches Google Maps pour les commerces de quartier à Paris.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE + '/a-propos/', about: { '@id': SITE + '/#business' } }] }) };
+  return { path: '/a-propos/', html: page({ path: '/a-propos/', current: 'a-propos', crumbs: [['À propos', '/a-propos/']], title: 'À propos · Matteo Kramer, Kramer Services, Paris', description: 'Matteo Kramer, fondateur de Kramer Services : Instagram, sites internet et fiches Google Maps pour les commerces de quartier à Paris.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE + '/a-propos/', about: { '@id': SITE + '/#business' }, mainEntity: { '@id': SITE + '/a-propos/#matteo' } },
+    { '@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/a-propos/#matteo', name: 'Matteo Kramer', jobTitle: 'Fondateur de Kramer Services', worksFor: { '@id': SITE + '/#business' }, url: SITE + '/a-propos/', knowsLanguage: ['fr', 'en'], homeLocation: { '@type': 'City', name: 'Paris' }, ...(fs.existsSync(path.join(ROOT, 'images', 'apropos-matteo.jpg')) ? { image: SITE + '/images/apropos-matteo.jpg' } : {}) }] }) };
 }
 
 export function contact() {
@@ -370,6 +377,11 @@ ${phero({ crumbs: [['Contact', '/contact/']], kicker: 'Contact', h1: 'Prenons <s
     <div class="way"><span class="ico">⌖</span><span><b>Je viens chez vous</b><span>Partout dans Paris et en petite couronne, du lundi au samedi.</span></span></div>
     <div class="way"><span class="ico">✦</span><span><b>Premier rendez-vous offert</b><span>Vingt minutes, trois idées concrètes, aucune obligation.</span></span></div>
   </div>
-</div></div></section>`;
+</div></div></section>
+<section class="sec band" id="zones"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">Où j'interviens</p><h2>Les vingt arrondissements, <span class="accent">et au‑delà</span>.</h2></div>
+  <p>Je me déplace dans tout Paris pour le premier rendez-vous et pour les séances photo, ainsi qu'en petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne).</p></div>
+  <ul class="zones rv">${ARRONDISSEMENTS.map(([n], i) => `<li><b>${n}</b>${QUARTIERS_PAR_ARR[i]}</li>`).join('')}</ul>
+</div></section>`;
   return { path: '/contact/', html: page({ path: '/contact/', current: 'contact', crumbs: [['Contact', '/contact/']], title: 'Contact · rendez-vous gratuit · Kramer Services Paris', description: 'Prenez rendez-vous avec Kramer Services : premier échange gratuit de vingt minutes dans votre commerce, partout à Paris. Réponse sous 24 h ouvrées.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE + '/contact/', about: { '@id': SITE + '/#business' } }] }) };
 }

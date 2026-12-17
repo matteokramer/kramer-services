@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, INSTAGRAM, AREA, LEGAL } from './config.mjs';
+import { SITE, NAME, YEAR, EMAIL_USER, EMAIL_DOMAIN, PHONE, INSTAGRAM, AREA, LEGAL, PRICES } from './config.mjs';
 import { IMAGES } from './images.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +36,9 @@ export const NAV = [
   ['a-propos', 'À propos', '/a-propos/'],
 ];
 
+// The 20 arrondissements, used in structured data and on the contact page
+export const ARRONDISSEMENTS = [['1er', '75001'], ...Array.from({ length: 19 }, (_, i) => [`${i + 2}e`, `750${String(i + 2).padStart(2, '0')}`])];
+
 export const ORG = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -45,8 +48,15 @@ export const ORG = {
   logo: SITE + '/favicon.svg',
   image: SITE + '/og-image.png',
   description: 'Création et gestion de comptes Instagram, sites internet vitrines et fiches Google Maps pour les commerces de proximité à Paris.',
-  founder: { '@type': 'Person', name: LEGAL.owner },
-  areaServed: [{ '@type': 'City', name: 'Paris' }, { '@type': 'AdministrativeArea', name: 'Hauts-de-Seine' }, { '@type': 'AdministrativeArea', name: 'Seine-Saint-Denis' }, { '@type': 'AdministrativeArea', name: 'Val-de-Marne' }],
+  founder: { '@type': 'Person', '@id': SITE + '/a-propos/#matteo', name: LEGAL.owner, url: SITE + '/a-propos/', jobTitle: 'Fondateur', knowsLanguage: ['fr', 'en'] },
+  areaServed: [{ '@type': 'City', name: 'Paris', sameAs: 'https://www.wikidata.org/wiki/Q90' },
+    ...ARRONDISSEMENTS.map(([n, cp]) => ({ '@type': 'AdministrativeArea', name: `Paris ${n} arrondissement`, postalCode: cp })),
+    { '@type': 'AdministrativeArea', name: 'Hauts-de-Seine' }, { '@type': 'AdministrativeArea', name: 'Seine-Saint-Denis' }, { '@type': 'AdministrativeArea', name: 'Val-de-Marne' }],
+  email: `${EMAIL_USER}@${EMAIL_DOMAIN}`,
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'La carte Kramer Services', itemListElement: [
+    ['Fiche Google Maps', '/google-maps/', PRICES.maps], ['Instagram, mise en place', '/instagram/', PRICES.igSetup], ['Gestion Instagram Essentiel (par mois)', '/instagram/', PRICES.igEssentiel],
+    ['Site internet vitrine', '/site-internet/', PRICES.site], ['Pack Lancement', '/tarifs/', PRICES.pack],
+  ].map(([name, href, price]) => ({ '@type': 'Offer', priceCurrency: 'EUR', price: String(price), itemOffered: { '@type': 'Service', name, url: SITE + href } })) },
   address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75005', addressCountry: 'FR' },
   priceRange: '€€',
   knowsLanguage: ['fr', 'en'],
@@ -54,7 +64,8 @@ export const ORG = {
   ...(INSTAGRAM ? { sameAs: ['https://www.instagram.com/' + INSTAGRAM + '/'] } : {}),
 };
 
-export function page({ path: p, title, description, current = '', body, jsonld = [], crumbs = null, noindex = false, ogType = 'website' }) {
+export function page({ path: p, title, description, current = '', body, jsonld = [], crumbs = null, noindex = false, ogType = 'website', ogImage = null }) {
+  const og = ogImage || { url: SITE + '/og-image.png', w: 1200, h: 630, alt: 'Kramer Services — Instagram, site internet et Google Maps pour les commerces de Paris' };
   const url = SITE + p;
   const ld = [...jsonld];
   if (crumbs) ld.push({
@@ -83,10 +94,10 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kramer Services — Instagram, site internet et Google Maps pour les commerces de Paris">
+<meta property="og:image" content="${og.url}">
+<meta property="og:image:width" content="${og.w}">
+<meta property="og:image:height" content="${og.h}">
+<meta property="og:image:alt" content="${esc(og.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <script>document.documentElement.classList.add('js')</script>
@@ -149,9 +160,33 @@ ${crumbs ? '' : ''}${body}
       'Nom : '+v('nom')+'\\nCommerce : '+v('commerce')+'\\nAdresse / arrondissement : '+v('quartier')+'\\nTéléphone : '+v('tel')+'\\n\\nMerci,\\n'+v('nom');
     location.href='mailto:'+E+'?subject='+encodeURIComponent('Demande de rendez-vous'+(v('commerce')?' — '+v('commerce'):''))+'&body='+encodeURIComponent(b);
   });
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var head=document.querySelector('.site-head'),st=function(){head.classList.toggle('scrolled',scrollY>12);};st();addEventListener('scroll',st,{passive:true});
+  if(!calm){
+    // Headlines: wrap each word so it can rise into place
+    document.querySelectorAll('.hero h1,.phero h1,.sec-head h2,.cta-band h2,.manifesto,.case h3').forEach(function(h){
+      var i=0,walk=function(n){[].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\\s+)/).forEach(function(t){
+          if(!t)return;if(/^\\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}
+          var w=document.createElement('span'),s=document.createElement('span');w.className='w';s.style.setProperty('--i',i++);s.textContent=t;w.appendChild(s);f.appendChild(w);});
+          c.parentNode.replaceChild(f,c);}
+        else if(c.nodeType===1)walk(c);});};
+      walk(h);h.classList.add('split-words');if(!h.classList.contains('rv')&&!h.closest('.rv'))h.classList.add('rv');
+    });
+    // Stagger siblings that reveal together
+    document.querySelectorAll('.rv').forEach(function(el){var p=el.parentNode,k=[].slice.call(p.children).filter(function(c){return c.classList.contains('rv');}).indexOf(el);if(k>0)el.style.setProperty('--rv-d',Math.min(k,6)*90+'ms');});
+    // Magnetic main buttons (mouse only)
+    if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('.hero .btn,.cta-band .btn').forEach(function(b){b.classList.add('mag');
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';});
+      b.addEventListener('pointerleave',function(){b.style.transform='';});});
+  }
+  // Count up numbers marked data-count
+  var count=function(el){var to=+el.getAttribute('data-count'),t0=null,fmt=function(n){return Math.round(n).toLocaleString('fr-FR').replace(/\\u202f|\\u00a0/g,' ');};
+    if(calm){el.textContent=fmt(to);return;}var step=function(t){t0=t0||t;var k=Math.min((t-t0)/1600,1);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+  var reveal=function(x){x.classList.add('in');x.querySelectorAll&&x.querySelectorAll('[data-count]').forEach(count);if(x.hasAttribute&&x.hasAttribute('data-count'))count(x);};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
-  else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+  else document.querySelectorAll('.rv').forEach(reveal);
 })();
 </script>
 </body>
@@ -185,15 +220,19 @@ export const ctaBand = (h = 'Parlons de <span class="accent">votre</span> commer
 </div></div></section>`;
 
 export const phone = (opts = {}) => {
-  const grid = Array.from({ length: 9 }, (_, i) => img('feed-0' + (i + 1), { sizes: '110px' })).join('');
+  const eager = h => h.replace(' loading="lazy"', '');
+  const grid = Array.from({ length: 9 }, (_, i) => eager(img('feed-0' + (i + 1), { sizes: '110px' }))).join('');
+  // Second copy of the grid, shown as the feed scrolls by itself (decorative)
+  const grid2 = [6, 3, 8, 1, 9, 4, 2, 7, 5, 3, 1, 6, 8, 5, 2, 9, 7, 4].map(n => eager(img('feed-0' + n, { sizes: '110px', alt: '' }))).join('');
   return `<div class="phone-wrap" aria-label="Exemple de compte Instagram pour une boulangerie" role="img">
-  <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+  <div class="phone"><div class="phone-screen"><div class="phone-notch"></div><div class="ig-scroll">
     <div class="ig-top"><div class="ig-avatar">${img('feed-avatar', { sizes: '60px' })}</div>
-      <div class="ig-stats"><span><b>148</b>publications</span><span><b>2 431</b>abonnés</span><span><b>312</b>suivi(e)s</span></div></div>
+      <div class="ig-stats"><span><b data-count="148">148</b>publications</span><span><b data-count="2431">2 431</b>abonnés</span><span><b data-count="312">312</b>suivi(e)s</span></div></div>
     <div class="ig-bio"><b>Maison Lune · Boulangerie</b><br>Levain, viennoiseries &amp; tartes du jour<br>📍 Paris 11e · 7h–20h, fermé lundi<br><span style="color:#2a4f8f">Commandes pour le week-end ↓</span></div>
     <div class="ig-hl"><span>Le pain</span><span>Tartes</span><span>Horaires</span><span>Avis</span></div>
     <div class="ig-grid">${grid}</div>
-  </div></div>
+    <div class="ig-grid" aria-hidden="true" style="margin-top:2px">${grid2}</div>
+  </div></div></div>
   ${opts.tags === false ? '' : `<div class="phone-tag r"><b>Exemple</b>compte imaginé pour<br>une boulangerie du 11e</div><div class="phone-tag"><b>9</b>photos prêtes pour le lancement</div>`}
 </div>`;
 };

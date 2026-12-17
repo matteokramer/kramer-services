@@ -19,12 +19,12 @@
 <meta property="og:title" content="Fiche Google Maps pour commerce : le guide (Paris)">
 <meta property="og:description" content="Créer, revendiquer et optimiser la fiche Google Maps (Google Business Profile) de votre commerce à Paris : catégories, photos, horaires, avis, erreurs à éviter.">
 <meta property="og:url" content="https://kramer.services/journal/fiche-google-maps-commerce-paris/">
-<meta property="og:image" content="https://kramer.services/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kramer Services — Instagram, site internet et Google Maps pour les commerces de Paris">
+<meta property="og:image" content="https://kramer.services/images/journal-maps.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Fiche Google Maps : le guide pour les commerces parisiens">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fiche Google Maps : le guide pour les commerces parisiens","description":"Créer, revendiquer et optimiser la fiche Google Maps (Google Business Profile) de votre commerce à Paris : catégories, photos, horaires, avis, erreurs à éviter.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"fr-FR","author":{"@type":"Person","name":"Matteo Kramer","url":"https://kramer.services/a-propos/"},"publisher":{"@id":"https://kramer.services/#business"},"mainEntityOfPage":"https://kramer.services/journal/fiche-google-maps-commerce-paris/","image":"https://kramer.services/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fiche Google Maps : le guide pour les commerces parisiens","description":"Créer, revendiquer et optimiser la fiche Google Maps (Google Business Profile) de votre commerce à Paris : catégories, photos, horaires, avis, erreurs à éviter.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"fr-FR","author":{"@type":"Person","name":"Matteo Kramer","url":"https://kramer.services/a-propos/"},"publisher":{"@id":"https://kramer.services/#business"},"mainEntityOfPage":"https://kramer.services/journal/fiche-google-maps-commerce-paris/","image":"https://kramer.services/images/journal-maps.jpg","isPartOf":{"@id":"https://kramer.services/journal/#blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kramer.services/"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://kramer.services/journal/"},{"@type":"ListItem","position":3,"name":"Fiche Google Maps : le guide pour les commerces parisiens","item":"https://kramer.services/journal/fiche-google-maps-commerce-paris/"}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -39,6 +39,7 @@
 </header>
 <main id="contenu">
 
+<div class="read-progress" aria-hidden="true"></div>
 <section class="phero"><div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/journal/">Journal</a><span>/</span>Fiche Google Maps : le guide pour les commerces parisiens</nav>
   <p class="kicker">Journal</p>
@@ -76,6 +77,9 @@
 <li>Ne jamais répondre aux avis.</li>
 </ul>
 <p>Vous préférez déléguer ? Je crée ou reprends votre fiche, la complète et vous laisse un QR code d'avis pour le comptoir, à partir de 190 €. <a href="/google-maps/">En savoir plus</a>.</p></article>
+  <aside class="related" aria-label="Articles liés"><h2>À lire <span class="accent">ensuite</span></h2><div class="posts">
+  <a class="post rv" href="/journal/avis-google-commerce/"><div class="post-img"><img src="/images/service-maps.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async" sizes="(max-width:860px) 100vw, 33vw"></div><h3>Avis Google : comment en obtenir plus, sans enfreindre les règles</h3><p>Demander au bon moment, répondre aux critiques, et ce qui est interdit par la loi.</p></a><a class="post rv" href="/journal/par-quoi-commencer-instagram-site-google-maps/"><div class="post-img"><img src="/images/bandeau-rue.jpg" width="2400" height="1030" alt="" loading="lazy" decoding="async" sizes="(max-width:860px) 100vw, 33vw"></div><h3>Instagram, site internet ou Google Maps : par quoi commencer ?</h3><p>Budget serré, peu de temps : le bon ordre pour exister en ligne, selon votre type de commerce.</p></a><a class="post rv" href="/journal/instagram-restaurant-paris/"><div class="post-img"><img src="/images/secteur-restaurants.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async" sizes="(max-width:860px) 100vw, 33vw"></div><h3>Instagram pour un restaurant à Paris : quoi publier, et à quel rythme</h3><p>Bio, stories à la une, photos de plats, rythme : ce qui remplit vraiment une salle.</p></a>
+  </div></aside>
 </div></section>
 <section class="sec" style="padding-bottom:0"><div class="wrap"><div class="cta-band rv">
   <div><h2>Parlons de <span class="accent">votre</span> commerce.</h2><p>Un premier rendez-vous de vingt minutes, chez vous, sans engagement. Vous repartez avec trois idées concrètes, que vous travailliez avec moi ou non.</p></div>
@@ -128,9 +132,33 @@
       'Nom : '+v('nom')+'\nCommerce : '+v('commerce')+'\nAdresse / arrondissement : '+v('quartier')+'\nTéléphone : '+v('tel')+'\n\nMerci,\n'+v('nom');
     location.href='mailto:'+E+'?subject='+encodeURIComponent('Demande de rendez-vous'+(v('commerce')?' — '+v('commerce'):''))+'&body='+encodeURIComponent(b);
   });
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var head=document.querySelector('.site-head'),st=function(){head.classList.toggle('scrolled',scrollY>12);};st();addEventListener('scroll',st,{passive:true});
+  if(!calm){
+    // Headlines: wrap each word so it can rise into place
+    document.querySelectorAll('.hero h1,.phero h1,.sec-head h2,.cta-band h2,.manifesto,.case h3').forEach(function(h){
+      var i=0,walk=function(n){[].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}
+          var w=document.createElement('span'),s=document.createElement('span');w.className='w';s.style.setProperty('--i',i++);s.textContent=t;w.appendChild(s);f.appendChild(w);});
+          c.parentNode.replaceChild(f,c);}
+        else if(c.nodeType===1)walk(c);});};
+      walk(h);h.classList.add('split-words');if(!h.classList.contains('rv')&&!h.closest('.rv'))h.classList.add('rv');
+    });
+    // Stagger siblings that reveal together
+    document.querySelectorAll('.rv').forEach(function(el){var p=el.parentNode,k=[].slice.call(p.children).filter(function(c){return c.classList.contains('rv');}).indexOf(el);if(k>0)el.style.setProperty('--rv-d',Math.min(k,6)*90+'ms');});
+    // Magnetic main buttons (mouse only)
+    if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('.hero .btn,.cta-band .btn').forEach(function(b){b.classList.add('mag');
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';});
+      b.addEventListener('pointerleave',function(){b.style.transform='';});});
+  }
+  // Count up numbers marked data-count
+  var count=function(el){var to=+el.getAttribute('data-count'),t0=null,fmt=function(n){return Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');};
+    if(calm){el.textContent=fmt(to);return;}var step=function(t){t0=t0||t;var k=Math.min((t-t0)/1600,1);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+  var reveal=function(x){x.classList.add('in');x.querySelectorAll&&x.querySelectorAll('[data-count]').forEach(count);if(x.hasAttribute&&x.hasAttribute('data-count'))count(x);};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){reveal(x.target);io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
-  else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+  else document.querySelectorAll('.rv').forEach(reveal);
 })();
 </script>
 </body>

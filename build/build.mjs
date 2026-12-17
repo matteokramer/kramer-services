@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './layout.mjs';
-import { SITE } from './config.mjs';
+import { SITE, PRICES } from './config.mjs';
 import { IMAGES, STYLE } from './images.mjs';
 import * as M from './pages-main.mjs';
 import * as X from './pages-more.mjs';
@@ -23,12 +23,36 @@ for (const pg of pages) {
 }
 
 const prio = p => p === '/' ? '1.0' : /^\/(instagram|site-internet|google-maps|tarifs)\/$/.test(p) ? '0.9' : p.startsWith('/journal/') ? '0.6' : '0.7';
+const info = {};
+for (const pg of pages) {
+  const h = pg.html;
+  info[pg.path] = {
+    title: (h.match(/<title>([^<]*)<\/title>/) || [])[1] || '',
+    desc: (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '',
+    mod: (h.match(/"dateModified":"([^"]+)"/) || [])[1] || today,
+    imgs: [...new Set([...h.split('<main')[1].matchAll(/<img src="(\/images\/[^"]+)"[^>]*alt="([^"]*)"/g)].filter(m => m[2]).map(m => m[1]))],
+  };
+}
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${prio(u)}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${info[u].mod}</lastmod><priority>${prio(u)}</priority>${info[u].imgs.map(i => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// llms.txt: a plain map of the site for AI assistants and answer engines (llmstxt.org format)
+const un = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const group = (label, test) => `## ${label}\n\n` + urls.filter(test).map(u => `- [${un(info[u].title)}](${SITE}${u}): ${un(info[u].desc)}`).join('\n') + '\n';
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Kramer Services
+
+> Kramer Services (Matteo Kramer, entrepreneur individuel, Paris) crée et fait vivre l'Instagram, le site internet vitrine et la fiche Google Maps (Google Business Profile) des commerces de quartier à Paris et en petite couronne : restaurants, cafés, boutiques, salons, artisans. Prix publics, sans engagement, le client reste propriétaire de tout. Site en français ; travail possible en anglais.
+
+Faits clés : premier rendez-vous gratuit sur place ; fiche Google Maps dès ${PRICES.maps} € ; Instagram mise en place dès ${PRICES.igSetup} € puis gestion dès ${PRICES.igEssentiel} €/mois ; site vitrine dès ${PRICES.site} € ; Pack Lancement ${PRICES.pack} €. TVA non applicable (art. 293 B du CGI). Contact : ${SITE}/contact/
+
+${group('Services', u => /^\/(instagram|site-internet|google-maps|tarifs)\/$/.test(u))}
+${group('Pour qui', u => u.startsWith('/pour/'))}
+${group('Journal (guides)', u => u.startsWith('/journal/'))}
+${group('À propos', u => /^\/(|a-propos\/|realisations\/.*|contact\/)$/.test(u))}`);
 
 // Image shopping list, generated from build/images.mjs
 const have = n => ['webp', 'jpg', 'jpeg', 'png'].some(e => fs.existsSync(path.join(ROOT, 'images', `${n}.${e}`)));
