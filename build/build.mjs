@@ -18,7 +18,8 @@ const urls = [];
 for (const pg of pages) {
   const out = pg.file ? path.join(ROOT, pg.file) : path.join(ROOT, pg.path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, pg.html);
+  // A headline's closing full stop is set in the accent colour.
+  fs.writeFileSync(out, pg.html.replace(/\.(<\/h[12]>)/g, '<span class="dot">.</span>$1'));
   if (!/noindex/.test(pg.html.slice(0, 1500))) urls.push(pg.path);
 }
 

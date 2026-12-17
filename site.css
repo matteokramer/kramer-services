@@ -440,3 +440,68 @@ a.way:hover{border-color:var(--green)}
   .croq.in i,html:not(.js) .croq i{animation:croq-boil .6s steps(1) infinite}
   .js .croq.rv.in:hover{transform:rotate(-5deg) translateY(-6px) scale(1.04);transition-delay:0ms}
 }
+
+/* ==========================================================================
+   Direction v2 (17 Dec 2026): bold and direct.
+   Inspired by kernlydesign.com, raesocialagency.com, shortscut.com,
+   leoparpeix.com and agencevandenabeele.be: one heavy grotesk set tight,
+   flat colour, no soft shadows, small mono labels, a tomato-red full stop.
+   The serif is retired; the ink scribbles bring the hand-made warmth.
+   ========================================================================== */
+:root{
+  --paper:#F4F1EA; --paper-2:#E9E4D8; --card:#FBFAF6;
+  --pop:#E4572E;          /* rouge tomate: full stops, dots, small details */
+  --serif:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:14px;
+}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.045em;line-height:.95;font-variation-settings:normal}
+h3,h4{font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.accent{font-style:normal;color:var(--green);font-variation-settings:normal}
+.dot{color:var(--pop)}
+.sec.dark .dot,.cta-band .dot{color:var(--gold)}
+.hero h1{font-size:clamp(50px,8vw,124px);line-height:.92;letter-spacing:-.055em}
+.phero h1{font-size:clamp(42px,6.6vw,100px);line-height:.93;letter-spacing:-.05em;max-width:12.5em}
+.sec-head h2,.cta-band h2{letter-spacing:-.05em}
+/* Labels: small mono with a red dot, not the dash-and-spaced-caps */
+.kicker{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.02em;color:var(--ink-2)}
+.kicker::before{width:8px;height:8px;border-radius:50%;background:var(--pop)}
+.sec.dark .kicker{color:rgba(244,241,234,.8)}
+.carte-title p,.carte h3,.foot h4,.steps .when,.plan .tag,.brand small{font-family:var(--mono);letter-spacing:.04em;font-weight:500}
+/* Brand */
+.brand{font-weight:800;letter-spacing:-.045em;font-variation-settings:normal}
+.brand i{font-style:normal}
+/* Buttons: firmer */
+.btn{font-weight:600;border-radius:10px;padding:16px 22px}
+.btn.small{padding:11px 16px}
+.menu summary{border-radius:10px}
+/* Flat surfaces: no soft drop shadows, tighter radii */
+.phone-tag,.browser,.menu-panel{box-shadow:none}
+.phone-tag{border:1.5px solid var(--ink);border-radius:10px}
+.phone-tag b,.trust b,.way b,.dish-name,.dish-price,.form legend,.faq summary,.plan .price,.post h3,.card h3,.manifesto{font-weight:700;letter-spacing:-.03em;font-variation-settings:normal}
+.phone-tag b{font-size:26px;font-weight:800}
+.trust b{font-size:20px}
+.carte{border-radius:18px;border:1.5px solid var(--ink)}
+.carte::before{display:none}
+.carte-title h2{font-style:normal;font-weight:800;letter-spacing:-.055em;font-variation-settings:normal}
+.dish-name{font-size:21px}
+.dish-price{font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
+.dish-dots{border-bottom-style:solid;border-bottom-width:1px}
+.steps li{border-radius:var(--r)}
+.steps li::before{font-style:normal;font-weight:800;font-size:72px;letter-spacing:-.06em;color:var(--ink);content:counter(s);padding-right:.2em;background:radial-gradient(circle,var(--pop) 0 .055em,transparent .06em) no-repeat right .02em bottom .08em/.16em .16em;display:inline-block}
+.sec.dark .steps li::before{color:var(--paper)}
+.manifesto{font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.plan .price{font-weight:800;letter-spacing:-.05em}
+.way .ico{font-style:normal;font-weight:700}
+.faq summary{font-size:clamp(19px,1.9vw,23px);letter-spacing:-.02em}
+.faq summary::after{color:var(--pop);font-weight:400}
+/* Marquee: loud, upright, red dots */
+.marquee{font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;color:var(--ink);font-size:clamp(26px,3.6vw,52px);padding:22px 0}
+.marquee span::after{content:"●";color:var(--pop);font-size:.32em;margin-left:34px}
+.card h3{font-size:24px}
+.cta-band{border-radius:20px}
+.split-img,.article-cover{border-radius:18px}
+.prose h2{letter-spacing:-.04em}
+.foot-grid>*{min-width:0}
+.foot h4{overflow-wrap:anywhere}
+@media(max-width:520px){.foot-grid{gap:24px 16px}.foot li{font-size:14px}}
