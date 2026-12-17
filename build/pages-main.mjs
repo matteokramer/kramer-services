@@ -68,7 +68,7 @@ export function home() {
   <li><b>En personne</b>Un seul interlocuteur, qui vient chez vous.</li>
 </ul></div></section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">${[...QUARTIERS, ...QUARTIERS].map(q => `<span>${q}</span>`).join('')}</div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">${QUARTIERS.map(q => `<span>${q}</span>`).join('')}</div></div>
 
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><div><p class="kicker">(02) Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
