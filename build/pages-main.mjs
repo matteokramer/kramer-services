@@ -1,4 +1,4 @@
-import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, croquis, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
+import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, croquis, ORG, ARRONDISSEMENTS, ROOT, NOTE_ARROW } from './layout.mjs';
 import { PRICES as P, eur, SITE, PHONE, PHONE_DISPLAY, INSTAGRAM } from './config.mjs';
 import { readsHtml } from './pages-more.mjs';
 import fs from 'node:fs';
@@ -13,7 +13,8 @@ const dish = (name, href, price, desc, unit = '') =>
 
 export const carte = () => `<div class="carte rv">
   ${croquis('serveur', { w: 110, cls: 'carte-croq' })}
-  <div class="carte-title"><h2>La carte</h2><p>Prix nets · sans engagement · tout vous appartient</p></div>
+  <div class="carte-title"><h2>La carte</h2><p class="mnote note-carte">${NOTE_ARROW}prix nets, sans engagement, tout vous appartient</p></div>
+  <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><path id="stamp-c" d="M80 80m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><g filter="url(#rough)" fill="none" stroke="currentColor"><circle cx="80" cy="80" r="74" stroke-width="3"/><circle cx="80" cy="80" r="42" stroke-width="1.6"/></g><g filter="url(#rough)" fill="currentColor"><text font-family="Geist,sans-serif" font-weight="600" font-size="13.2" letter-spacing="2.4"><textPath href="#stamp-c">KRAMER SERVICES · PARIS · FAIT MAIN ·</textPath></text><text x="80" y="91" text-anchor="middle" font-family="Hand,cursive" font-size="30">K.</text></g></svg>
   <div class="carte-cols">
     <div>
       <h3>Pour démarrer</h3>
@@ -45,7 +46,7 @@ const HOME_FAQ = [
 export function home() {
   const body = `
 <section class="hero"><div class="wrap">
-  <p class="kicker">(01) Instagram · Site internet · Google Maps · Paris</p>
+  <p class="kicker">Instagram · Site internet · Google Maps · Paris</p>
   <h1>Votre commerce, <span class="accent">aussi beau</span> en ligne que dans la rue.</h1>
   <div class="hero-row">
     <div class="hero-text">
@@ -54,8 +55,9 @@ export function home() {
       <p class="hero-note">Premier rendez-vous gratuit, chez vous, en vingt minutes.</p>
     </div>
     <figure class="hero-portrait">
-      <div class="portrait">${img('apropos-matteo', { eager: true, sizes: '(max-width:860px) 80vw, 34vw', alt: 'Matteo Kramer, fondateur de Kramer Services' })}</div>
+      <div class="portrait taped">${img('apropos-matteo', { eager: true, sizes: '(max-width:860px) 80vw, 34vw', alt: 'Matteo Kramer, fondateur de Kramer Services' })}</div>
       <figcaption>Matteo Kramer · un seul interlocuteur, qui vient chez vous</figcaption>
+      <span class="mnote note-moi" aria-hidden="true">c'est moi${NOTE_ARROW}</span>
     </figure>
   </div>
   ${croquis('pigeon', { w: 112, cls: 'hero-pigeon' })}
@@ -71,7 +73,7 @@ export function home() {
 <div class="marquee" aria-hidden="true"><div class="marquee-track">${[...QUARTIERS, ...QUARTIERS].map(q => `<span>${q}</span>`).join('')}</div></div>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">(02) Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
+  <div class="sec-head rv"><div><p class="kicker">Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
   <p>Vos clients vous cherchent sur Google Maps, vous découvrent sur Instagram et vérifient vos horaires sur votre site. Je m'occupe des trois (votre <a href="/google-maps/">fiche Google My Business</a>, votre Instagram comme <a href="/instagram/">community manager à Paris</a>, et la <a href="/site-internet/">création de site internet à Paris</a>), pour qu'ils racontent la même histoire que votre boutique.</p></div>
 </div></section>
 <section class="fronts" aria-label="Les trois services">
@@ -80,7 +82,7 @@ export function home() {
     ['bleu', '/site-internet/', '02', 'Site internet', 'Un site vitrine rapide et élégant, à votre nom, qui répond aux questions avant qu\'on vous appelle.', eur(P.site), 'ordinateur', 'Création de site'],
     ['jaune', '/google-maps/', '03', 'Google Maps', 'Une fiche complète et à jour, pour apparaître quand on cherche «&nbsp;près de moi&nbsp;».', eur(P.maps), 'epingle', 'Fiche Google Maps'],
   ].map(([t, href, n, name, text, price, art, go]) => `<a class="front b-${t}" href="${href}"><span class="awning" aria-hidden="true"></span><span class="front-body">
-    <span class="idx">(${n})</span><span class="front-name">${name}</span><span class="front-text">${text}</span>
+    <span class="front-name">${name}</span><span class="front-text">${text}</span>
     <span class="front-foot"><span class="front-price"><small>dès</small>${price}</span>${croquis(art, { w: 140, cls: 'front-croq' })}</span><span class="front-go">${go} <span class="arr">→</span></span>
   </span></a>`).join('\n  ')}
 </section>
@@ -88,7 +90,7 @@ export function home() {
 <section class="slate" id="carte"><div class="wrap">${carte()}</div></section>
 
 <section class="sec" id="pour-qui"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">(03) Pour qui</p><h2>Les commerces qui font <span class="accent">la vie</span> d'un quartier.</h2></div>
+  <div class="sec-head rv"><div><p class="kicker">Pour qui</p><h2>Les commerces qui font <span class="accent">la vie</span> d'un quartier.</h2></div>
   <p>Pas seulement les restaurants. Boulangeries, cafés, fleuristes, salons, boutiques de créateurs, caves, librairies, ateliers : si vos clients passent devant votre vitrine, vous êtes au bon endroit.</p></div>
   <ul class="rows">
   ${[
@@ -96,21 +98,18 @@ export function home() {
     ['bleu', '/pour/boutiques-et-createurs/', 'Boutiques &amp; créateurs', 'Montrer les nouveautés avant qu\'elles partent.', 'boutique'],
     ['jaune', '/pour/beaute-et-bien-etre/', 'Beauté &amp; bien‑être', 'Un agenda plein et des avis qui rassurent.', 'coiffeuse'],
     ['rouge', '/pour/artisans-et-commerces-de-quartier/', 'Artisans &amp; commerces', 'Le savoir-faire, enfin visible depuis la rue d\'à côté.', 'fleuriste'],
-  ].map(([t, href, name, text, art], i) => `<li><a class="row b-${t}" href="${href}"><span class="idx">(0${i + 1})</span><span class="row-name">${name}</span><span class="row-text">${text}</span>${croquis(art, { w: 96, cls: 'row-croq' })}<span class="arr" aria-hidden="true">→</span></a></li>`).join('\n  ')}
+  ].map(([t, href, name, text, art], i) => `<li><a class="row b-${t}" href="${href}"><span class="row-name">${name}</span><span class="row-text">${text}</span>${croquis(art, { w: 96, cls: 'row-croq' })}<span class="arr" aria-hidden="true">→</span></a></li>`).join('\n  ')}
   </ul>
 </div></section>
 
-<section class="street" aria-label="Pourquoi Kramer Services">
-  <div class="street-media">${img('bandeau-rue', { sizes: '100vw', alt: '' })}<video autoplay muted loop playsinline preload="metadata" poster="/images/bandeau-rue.jpg" aria-hidden="true"><source src="/video/rue.webm" type="video/webm"><source src="/video/rue.mp4" type="video/mp4"></video></div>
-  <div class="wrap street-copy">
-    <p class="kicker">(04) Pourquoi Kramer Services</p>
-    <p class="manifesto rv">Les grandes plateformes vous louent un site à l'année. Moi, je vous <span class="accent">construis</span> une présence qui vous ressemble, et je vous la <span class="accent">laisse</span>.</p>
-    <p class="sign">Matteo Kramer, fondateur</p>
-  </div>
-</section>
+<section class="sec quote" aria-label="Pourquoi Kramer Services"><div class="wrap">
+  <p class="kicker">Pourquoi Kramer Services</p>
+  <p class="manifesto rv">Les grandes plateformes vous louent un site à l'année. Moi, je vous <span class="accent">construis</span> une présence qui vous ressemble, et je vous la <span class="accent">laisse</span>.</p>
+  <div class="quote-foot"><p class="sign">Matteo Kramer, fondateur</p>${croquis('commerce', { w: 120, cls: 'quote-croq' })}</div>
+</div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">(05) Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
+  <div class="sec-head rv"><div><p class="kicker">Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
   <div class="sec-aside"><p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p>${croquis('cafe', { w: 130 })}</div></div>
   <ol class="steps">
     <li class="rv"><h3>On se rencontre</h3><p>Vingt minutes dans votre commerce. Je regarde votre fiche Google, votre Instagram et votre vitrine.</p><span class="when">Gratuit</span></li>
@@ -122,15 +121,15 @@ export function home() {
 
 <section class="sec rule"><div class="wrap">
   <div class="case">
-    <div class="rv"><div class="browser"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 60vw' })}</div></div>
-    <div class="rv"><p class="kicker">(06) Réalisation</p><h3>Galerie Kramer, <span class="accent">Paris 10e</span></h3><p class="meta">Site internet · Instagram · Google Maps</p>
+    <div class="rv"><div class="browser taped"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 60vw' })}</div></div>
+    <div class="rv"><p class="kicker">Réalisation</p><h3>Galerie Kramer, <span class="accent">Paris 10e</span></h3><p class="meta">Site internet · Instagram · Google Maps</p>
       <p>Une galerie d'art contemporain installée dans un appartement : un site sobre et rapide, bilingue, avec registre des expositions, fiche Google et compte Instagram tenus à jour à chaque vernissage.</p>
       <a class="btn line" href="/realisations/galerie-kramer/">Voir le projet <span class="arr">→</span></a></div>
   </div>
 </div></section>
 
 <section class="sec rule"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">(07) Questions fréquentes</p><h2>Ce qu'on me demande <span class="accent">au comptoir</span>.</h2></div><p>Une autre question ? Écrivez-moi, je réponds sous 24 heures ouvrées.</p></div>
+  <div class="sec-head rv"><div><p class="kicker">Questions fréquentes</p><h2>Ce qu'on me demande <span class="accent">au comptoir</span>.</h2></div><p>Une autre question ? Écrivez-moi, je réponds sous 24 heures ouvrées.</p></div>
   ${faqHtml(HOME_FAQ)}
 </div></section>
 
@@ -187,7 +186,7 @@ export function instagram() {
   <div class="plans">
     <div class="plan rv"><h3>Mise en place</h3><p class="for">Une fois, pour repartir sur de bonnes bases.</p><p class="price">${eur(P.igSetup)}</p><p class="for">paiement unique</p>
       ${ticks(['Audit et nettoyage du profil', 'Bio, lien, boutons de contact', 'Couvertures des stories à la une', 'Séance photo chez vous', 'Neuf publications de lancement', 'Modèles Canva réutilisables', 'Une heure de formation'])}<a class="btn line" href="/contact/">Démarrer</a></div>
-    <div class="plan feat rv"><span class="tag">Mon conseil</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
+    <div class="plan feat rv"><span class="mnote note-tag" aria-label="Mon conseil">${NOTE_ARROW}mon conseil</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Huit publications par mois', 'Stories chaque semaine', 'Légendes et hashtags locaux', 'Calendrier validé avec vous', 'Point mensuel de 30 minutes'])}<a class="btn" href="/contact/">Choisir Essentiel</a></div>
     <div class="plan rv"><h3>Plus</h3><p class="for">Pour les commerces qui vivent de l'image.</p><p class="price">${eur(P.igPlus)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Douze publications dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn line" href="/contact/">Choisir Plus</a></div>
@@ -223,7 +222,7 @@ export function siteInternet() {
   <div class="rv"><p class="kicker">Ce qui change tout</p><h2 class="h2">Rapide, <span class="accent">sans abonnement</span>, à vous.</h2>
     <p class="lead">Un site de commerce se consulte debout, sur un téléphone, souvent avec une mauvaise connexion. Je construis des sites légers qui s'affichent en moins d'une seconde.</p>
     ${ticks(['Le nom de domaine est enregistré à votre nom', 'Aucun engagement de durée, aucun site loué', 'Pas de bandeau cookies : pas de traceurs publicitaires', 'Mentions légales et confidentialité rédigées', `Entretien optionnel à ${eur(P.siteMonthly)}/mois : horaires, menu, vérifications`])}</div>
-  <div class="rv"><div class="browser"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><p class="hero-note">Exemple réel : <a href="/realisations/galerie-kramer/">le site de la galerie Kramer</a>.</p></div>
+  <div class="rv"><div class="browser taped"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><p class="hero-note">Exemple réel : <a href="/realisations/galerie-kramer/">le site de la galerie Kramer</a>.</p></div>
 </div></div></section>`;
   return service({
     id: 'site', art: 'ordinateur', tone: 'bleu', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
@@ -378,6 +377,7 @@ ${phero({ crumbs: [['À propos', '/a-propos/']], kicker: 'À propos', h1: 'Un in
     <p>Kramer Services, c'est une réponse simple : une seule personne qui passe vous voir, qui prend les photos, qui écrit et qui publie. Avec des prix affichés, sans engagement, et tout ce que je crée vous appartient.</p>
     <h2>Ce à quoi je tiens</h2>
     ${ticks(['Des photos prises chez vous, jamais des images de banque', 'Des textes qui parlent comme vous, pas comme une agence', 'Des sites rapides, sans traceurs publicitaires', 'Des prix publiés et un contrat qu\'on peut arrêter chaque mois', 'Ce que je crée vous appartient'])}
+    <p class="signature" aria-hidden="true">Matteo</p>
   </div>
 </div></div></section>
 <section class="sec band"><div class="wrap"><div class="split rev">
@@ -392,7 +392,7 @@ ${ctaBand()}`;
 export function contact() {
   const chip = v => `<label class="chip"><input type="checkbox" value="${v}"><span>${v}</span></label>`;
   const body = `
-${phero({ crumbs: [['Contact', '/contact/']], tone: 'rouge', art: croquis('commerce', { w: 240 }), extra: PHONE ? `<a class="phero-tel" href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : '', kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
+${phero({ crumbs: [['Contact', '/contact/']], tone: 'rouge', art: croquis('commerce', { w: 240 }), extra: (PHONE ? `<div class="tel-wrap"><a class="phero-tel" href="tel:${PHONE}">${PHONE_DISPLAY}</a><span class="mnote note-tel" aria-hidden="true">${NOTE_ARROW}c'est moi qui réponds</span></div>` : '') + '<p class="signature" aria-hidden="true">Matteo</p>', kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split" style="align-items:start">
   <form class="form rv" id="demande">
     <fieldset><legend>Ce qui vous intéresse</legend><div class="chips">${['Instagram', 'Site internet', 'Google Maps', 'Pack Lancement', 'Je ne sais pas encore'].map(chip).join('')}</div></fieldset>

@@ -122,24 +122,24 @@ ${crumbs ? '' : ''}${body}
     <a class="foot-mark" href="/" aria-label="Kramer Services, accueil">Kramer Services<span class="dot">.</span></a>
     <div class="foot-grid">
       <div>
-        <h4>(01) Kramer Services</h4>
+        <h4>Kramer Services</h4>
         <p>Instagram, site internet et fiche Google Maps pour les commerces de quartier. ${AREA}.</p>
         <p><a data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a>${PHONE ? `<br><a href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}${INSTAGRAM ? `<br><a href="https://www.instagram.com/${INSTAGRAM}/" rel="me">@${INSTAGRAM}</a>` : ''}</p>
         ${croquis('velo', { w: 150, cls: 'foot-croq' })}
       </div>
-      <div><h4>(02) Services</h4><ul>
+      <div><h4>Services</h4><ul>
         <li><a href="/instagram/">Gestion Instagram</a></li>
         <li><a href="/site-internet/">Site internet vitrine</a></li>
         <li><a href="/google-maps/">Fiche Google Maps</a></li>
         <li><a href="/tarifs/">Tarifs</a></li>
       </ul></div>
-      <div><h4>(03) Pour qui</h4><ul>
+      <div><h4>Pour qui</h4><ul>
         <li><a href="/pour/restaurants-et-cafes/">Restaurants et cafés</a></li>
         <li><a href="/pour/boutiques-et-createurs/">Boutiques et créateurs</a></li>
         <li><a href="/pour/beaute-et-bien-etre/">Beauté et bien-être</a></li>
         <li><a href="/pour/artisans-et-commerces-de-quartier/">Artisans et commerces</a></li>
       </ul></div>
-      <div><h4>(04) La maison</h4><ul>
+      <div><h4>La maison</h4><ul>
         <li><a href="/realisations/">Réalisations</a></li>
         <li><a href="/a-propos/">À propos</a></li>
         <li><a href="/journal/">Journal</a></li>
@@ -212,12 +212,13 @@ export const faqLd = items => ({
   mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
 });
 
+export const NOTE_ARROW = '<svg class="note-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c12 2 26 8 34 18M38 24c-1-5-1-8 0-12M38 24c-5-1-9-1-13 0"/></svg>';
 export const ticks = items => `<ul class="ticks">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 
 export const ctaBand = (h = 'Parlons de votre commerce.', p = 'Un premier rendez-vous de vingt minutes, chez vous, sans engagement. Vous repartez avec trois idées concrètes, que vous travailliez avec moi ou non.') =>
   `<section class="cta-band"><div class="wrap">
   <p class="kicker">Rendez-vous</p>
   <h2>${h}</h2>
-  ${PHONE ? `<a class="cta-tel" href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : ''}
+  ${PHONE ? `<div class="tel-wrap"><a class="cta-tel" href="tel:${PHONE}">${PHONE_DISPLAY}</a><span class="mnote note-tel" aria-hidden="true"><svg class="note-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c12 2 26 8 34 18M38 24c-1-5-1-8 0-12M38 24c-5-1-9-1-13 0"/></svg>c'est moi qui réponds</span></div>` : ''}
   <div class="cta-row"><p>${p}</p><div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn line" data-mail href="#">${EMAIL_USER} [at] ${EMAIL_DOMAIN}</a></div></div>
 </div></section>`;
