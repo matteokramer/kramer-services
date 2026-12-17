@@ -121,7 +121,7 @@ h3,h4{font-weight:700;letter-spacing:-.025em;line-height:1.05;font-variation-set
 .phero .btns{margin-top:28px}
 .phero-price{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
 .phero-price small{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.phero-price small+small,.phero-price>small:last-child{display:inline;font-family:var(--display);font-size:.4em;letter-spacing:-.02em;text-transform:none}
+.phero-price small+small,.phero-price>small:last-child:not(:first-child){display:inline;font-family:var(--display);font-size:.4em;letter-spacing:-.02em;text-transform:none}
 .phero-tel{display:block;margin-top:24px;font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:-.04em;text-decoration:none}
 .phero-tel:hover{text-decoration:underline;text-decoration-thickness:3px}
 .crumbs{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:28px}
@@ -207,7 +207,7 @@ a.dish-name:hover{text-decoration:underline}
 .dish-dots{flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-5px);min-width:16px}
 .dish-price{font-family:var(--display);font-weight:800;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;white-space:nowrap}
 .dish-price small{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-right:5px;opacity:.8}
-.dish-price small:last-child{font-family:var(--display);font-size:.55em;text-transform:none;margin:0}
+.dish-price small:last-child:not(:first-child){font-family:var(--display);font-size:.55em;text-transform:none;margin:0}
 .dish-desc{font-size:15px;opacity:.75;margin:4px 0 0;max-width:32em}
 .carte-foot{font-family:var(--mono);font-size:12px;letter-spacing:.03em;opacity:.75;margin:clamp(20px,3vw,32px) 0 0;padding-top:18px;border-top:1px solid rgba(245,242,234,.35)}
 
