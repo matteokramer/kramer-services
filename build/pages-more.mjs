@@ -1,4 +1,5 @@
 import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, ORG, croquis } from './layout.mjs';
+const SECTOR_TONE = {"restaurants-et-cafes": "rouge", "boutiques-et-createurs": "bleu", "beaute-et-bien-etre": "jaune", "artisans-et-commerces-de-quartier": "rouge"};
 const SECTOR_ART = { 'restaurants-et-cafes': 'serveur', 'boutiques-et-createurs': 'boutique', 'beaute-et-bien-etre': 'coiffeuse', 'artisans-et-commerces-de-quartier': 'fleuriste' };
 import { PRICES as P, eur, SITE, LEGAL, NAME } from './config.mjs';
 import { MORE_ARTICLES } from './articles.mjs';
@@ -67,7 +68,7 @@ export const sectorPages = () => SECTORS.map(s => {
   const p = `/pour/${s.slug}/`;
   const crumbs = [['Pour qui', '/#pour-qui'], [s.name, p]];
   const body = `
-${phero({ crumbs: [[s.name, p]], art: croquis(SECTOR_ART[s.slug], { w: 210 }), kicker: s.name + ' · Paris', h1: s.h1, lede: s.lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir les tarifs</a></div>` })}
+${phero({ crumbs: [[s.name, p]], tone: SECTOR_TONE[s.slug], art: croquis(SECTOR_ART[s.slug], { w: 200 }), kicker: s.name + ' · Paris', h1: s.h1, lede: s.lede, extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn line" href="/tarifs/">Voir les tarifs</a></div>` })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
   <div class="split-img rv">${img(s.image, { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
   <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Ce que je vois <span class="accent">souvent</span></h2>${ticks(s.problems)}
@@ -77,9 +78,9 @@ ${s.extra || ''}
 <section class="sec band"><div class="wrap">
   <div class="sec-head rv"><div><p class="kicker">Par où commencer</p><h2>Trois portes d'entrée, <span class="accent">un seul</span> interlocuteur.</h2></div><p>Vous pouvez commencer petit et ajouter le reste plus tard. Tout est pensé pour aller ensemble.</p></div>
   <div class="plans">
-    <a class="plan rv" href="/google-maps/" style="text-decoration:none"><h3>Google Maps</h3><p class="price">${eur(P.maps)}</p><p class="for">Être trouvé à deux rues de chez vous.</p><span class="btn ghost">Découvrir</span></a>
-    <a class="plan feat rv" href="/instagram/" style="text-decoration:none"><span class="tag">Au mois</span><h3>Instagram</h3><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">Donner envie de passer, chaque semaine.</p><span class="btn">Découvrir</span></a>
-    <a class="plan rv" href="/site-internet/" style="text-decoration:none"><h3>Site internet</h3><p class="price">${eur(P.site)}</p><p class="for">Une vitrine à votre nom, qui vous appartient.</p><span class="btn ghost">Découvrir</span></a>
+    <a class="plan b-jaune rv" href="/google-maps/" style="text-decoration:none"><h3>Google Maps</h3><p class="price">${eur(P.maps)}</p><p class="for">Être trouvé à deux rues de chez vous.</p><span class="btn line">Découvrir</span></a>
+    <a class="plan b-rouge rv" href="/instagram/" style="text-decoration:none"><span class="tag">Au mois</span><h3>Instagram</h3><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">Donner envie de passer, chaque semaine.</p><span class="btn">Découvrir</span></a>
+    <a class="plan b-bleu rv" href="/site-internet/" style="text-decoration:none"><h3>Site internet</h3><p class="price">${eur(P.site)}</p><p class="for">Une vitrine à votre nom, qui vous appartient.</p><span class="btn line">Découvrir</span></a>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -88,7 +89,7 @@ ${s.extra || ''}
 </div></section>
 ${readsHtml(s.reads)}
 ${ctaBand()}`;
-  return { path: p, html: page({ path: p, title: s.title, description: s.description, body, crumbs: [[s.name, p]], jsonld: [ORG, faqLd(s.faq)] }) };
+  return { path: p, html: page({ path: p, title: s.title, description: s.description, tone: SECTOR_TONE[s.slug], body, crumbs: [[s.name, p]], jsonld: [ORG, faqLd(s.faq)] }) };
 });
 
 // ---------- Journal ----------
@@ -190,10 +191,10 @@ export const readsHtml = (slugs, title = 'À lire <span class="accent">aussi</sp
 
 export function journal() {
   const body = `
-${phero({ crumbs: [['Journal', '/journal/']], art: croquis('cafe', { w: 220 }), kicker: 'Journal', h1: 'Conseils <span class="accent">de comptoir</span>.', lede: 'Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.' })}
-<section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="posts">
-${ARTICLES.map(a => `<a class="post rv" href="/journal/${a.slug}/"><div class="post-img">${img(a.image, { sizes: '(max-width:760px) 100vw, 50vw' })}</div><h3>${a.title}</h3><p>${a.excerpt}</p></a>`).join('\n')}
-</div></div></section>
+${phero({ crumbs: [['Journal', '/journal/']], tone: 'bleu', art: croquis('cafe', { w: 200 }), kicker: 'Journal', h1: 'Conseils <span class="accent">de comptoir</span>.', lede: 'Des guides courts et concrets pour les commerçants qui veulent mieux exister en ligne, avec ou sans moi.' })}
+<section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><ul class="rows index">
+${ARTICLES.map((a, i) => `<li><a class="row b-bleu" href="/journal/${a.slug}/"><span class="idx">${new Date(a.modified || a.date).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' })}</span><span class="row-name"><span class="row-title">${a.title}</span><span class="row-text">${a.excerpt}</span></span><span class="arr" aria-hidden="true">→</span></a></li>`).join('\n')}
+</ul></div></section>
 ${ctaBand()}`;
   return { path: '/journal/', html: page({ path: '/journal/', crumbs: [['Journal', '/journal/']], title: 'Journal · conseils pour commerçants · Kramer Services', description: 'Guides pratiques pour les commerces parisiens : Instagram, site vitrine, fiche Google Maps, avis Google, prix et nom de domaine.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/journal/#blog', name: 'Journal Kramer Services', url: SITE + '/journal/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#business' }, blogPost: ARTICLES.map(a => ({ '@type': 'BlogPosting', headline: a.title, url: `${SITE}/journal/${a.slug}/`, datePublished: a.date, image: imgUrl(a.image) })) }] }) };
 }
@@ -232,7 +233,7 @@ ${phero({ crumbs: [['Mentions légales', '/mentions-legales/']], h1: 'Mentions l
 <h2>Hébergeur</h2><p>GitHub Pages, GitHub, Inc.<br>88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis<br>support.github.com</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, la mise en page et l'identité visuelle de ce site sont la propriété de ${NAME}. Les réalisations présentées sont reproduites avec l'accord de leurs propriétaires. Certaines images d'ambiance ont été créées à l'aide d'outils d'intelligence artificielle (Adobe Firefly) ; elles illustrent des situations types et ne représentent ni des clients ni des lieux réels. La vidéo d'ambiance de la page d'accueil a, elle aussi, été générée par intelligence artificielle avec Adobe Firefly. Toute reproduction sans autorisation est interdite.</p>
-<h2>Polices de caractères</h2><p>Fraunces (The Fraunces Project Authors) et Inter (The Inter Project Authors), sous licence SIL Open Font License 1.1, hébergées sur ce site.</p>
+<h2>Polices de caractères</h2><p>Bricolage Grotesque (The Bricolage Grotesque Project Authors), Geist et Geist Mono (The Geist Project Authors), sous licence SIL Open Font License 1.1, hébergées sur ce site.</p>
 <h2>Données personnelles et cookies</h2><p>Voir la page <a href="/confidentialite/">Confidentialité</a>.</p>
 </div></div></section>`;
   return { path: '/mentions-legales/', html: page({ path: '/mentions-legales/', crumbs: [['Mentions légales', '/mentions-legales/']], title: 'Mentions légales · Kramer Services', description: 'Mentions légales du site kramer.services.', body, noindex: true }) };
@@ -259,6 +260,6 @@ ${phero({ crumbs: [['Confidentialité', '/confidentialite/']], h1: 'Confidential
 
 export function notFound() {
   const body = `
-${phero({ art: croquis('pigeon', { w: 240, blob: true }), kicker: 'Erreur 404', h1: 'Cette page a <span class="accent">fermé boutique</span>.', lede: 'Elle a peut-être déménagé, ou n\'a jamais existé. Voici quelques adresses sûres.', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/">Retour à l'accueil <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tarifs</a><a class="btn ghost" href="/contact/">Contact</a></div>` })}`;
+${phero({ tone: 'jaune', art: croquis('pigeon', { w: 220 }), kicker: 'Erreur 404', h1: 'Cette page a <span class="accent">fermé boutique</span>.', lede: 'Elle a peut-être déménagé, ou n\'a jamais existé. Voici quelques adresses sûres.', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/">Retour à l'accueil <span class="arr">→</span></a><a class="btn line" href="/tarifs/">Tarifs</a><a class="btn line" href="/contact/">Contact</a></div>` })}`;
   return { path: '/404.html', file: '404.html', html: page({ path: '/404.html', title: 'Page introuvable · Kramer Services', description: 'Cette page n\'existe pas.', body, noindex: true }) };
 }

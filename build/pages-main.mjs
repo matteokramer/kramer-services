@@ -1,4 +1,4 @@
-import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, phone, croquis, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
+import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, croquis, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
 import { PRICES as P, eur, SITE, PHONE, PHONE_DISPLAY } from './config.mjs';
 import { readsHtml } from './pages-more.mjs';
 import fs from 'node:fs';
@@ -45,14 +45,20 @@ const HOME_FAQ = [
 export function home() {
   const body = `
 <section class="hero"><div class="wrap">
-  <div>
-    <p class="kicker">Instagram · Site internet · Google Maps</p>
-    <h1>Votre commerce, <span class="accent">aussi beau</span> en ligne que dans la rue.</h1>
-    <p class="lede">Kramer Services crée et fait vivre l'Instagram, le site internet et la fiche Google Maps des commerces de quartier à Paris. Des prix affichés, sans engagement, et tout reste à vous.</p>
-    <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Voir la carte des prix</a></div>
-    <p class="hero-note">Premier rendez-vous gratuit, chez vous, en vingt minutes.</p>
+  <p class="kicker">(01) Instagram · Site internet · Google Maps · Paris</p>
+  <h1>Votre commerce, <span class="accent">aussi beau</span> en ligne que dans la rue.</h1>
+  <div class="hero-row">
+    <div class="hero-text">
+      <p class="lede">Kramer Services crée et fait vivre l'Instagram, le site internet et la fiche Google Maps des commerces de quartier à Paris. Des prix affichés, sans engagement, et tout reste à vous.</p>
+      <div class="btns"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn line" href="/tarifs/">Voir la carte des prix</a></div>
+      <p class="hero-note">Premier rendez-vous gratuit, chez vous, en vingt minutes.</p>
+    </div>
+    <figure class="hero-portrait">
+      <div class="portrait">${img('apropos-matteo', { eager: true, sizes: '(max-width:860px) 80vw, 34vw', alt: 'Matteo Kramer, fondateur de Kramer Services' })}</div>
+      <figcaption>Matteo Kramer · un seul interlocuteur, qui vient chez vous</figcaption>
+    </figure>
   </div>
-  <div class="rv hero-art">${phone()}${croquis('pigeon', { w: 150, cls: 'hero-pigeon', blob: true })}</div>
+  ${croquis('pigeon', { w: 112, cls: 'hero-pigeon' })}
 </div></section>
 
 <section class="trust" aria-label="Nos engagements"><div class="wrap"><ul>
@@ -65,33 +71,47 @@ export function home() {
 <div class="marquee" aria-hidden="true"><div class="marquee-track">${[...QUARTIERS, ...QUARTIERS].map(q => `<span>${q}</span>`).join('')}</div></div>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
+  <div class="sec-head rv"><div><p class="kicker">(02) Ce que je fais</p><h2>Trois vitrines, <span class="accent">une seule</span> personne.</h2></div>
   <p>Vos clients vous cherchent sur Google Maps, vous découvrent sur Instagram et vérifient vos horaires sur votre site. Je m'occupe des trois (votre <a href="/google-maps/">fiche Google My Business</a>, votre Instagram comme <a href="/instagram/">community manager à Paris</a>, et la <a href="/site-internet/">création de site internet à Paris</a>), pour qu'ils racontent la même histoire que votre boutique.</p></div>
-  <div class="cards three">
-    <a class="card rv" href="/instagram/"><div class="card-img">${img('service-instagram', { sizes: '(max-width:1000px) 50vw, 33vw' })}</div><h3>Instagram</h3><p>Un compte soigné, des photos qui donnent envie de pousser la porte, publié régulièrement.</p><span class="more">Gestion Instagram</span></a>
-    <a class="card rv" href="/site-internet/"><div class="card-img">${img('service-site', { sizes: '(max-width:1000px) 50vw, 33vw' })}</div><h3>Site internet</h3><p>Un site vitrine rapide et élégant, à votre nom, qui répond aux questions avant qu'on vous appelle.</p><span class="more">Création de site</span></a>
-    <a class="card rv" href="/google-maps/"><div class="card-img">${img('service-maps', { sizes: '(max-width:1000px) 50vw, 33vw' })}</div><h3>Google Maps</h3><p>Une fiche complète et à jour, pour apparaître quand on cherche «&nbsp;près de moi&nbsp;».</p><span class="more">Fiche Google Maps</span></a>
-  </div>
 </div></section>
+<section class="fronts" aria-label="Les trois services">
+  ${[
+    ['rouge', '/instagram/', '01', 'Instagram', 'Un compte soigné, des photos qui donnent envie de pousser la porte, publié régulièrement.', `${eur(P.igEssentiel)}<small>/mois</small>`, 'telephone', 'Gestion Instagram'],
+    ['bleu', '/site-internet/', '02', 'Site internet', 'Un site vitrine rapide et élégant, à votre nom, qui répond aux questions avant qu\'on vous appelle.', eur(P.site), 'ordinateur', 'Création de site'],
+    ['jaune', '/google-maps/', '03', 'Google Maps', 'Une fiche complète et à jour, pour apparaître quand on cherche «&nbsp;près de moi&nbsp;».', eur(P.maps), 'epingle', 'Fiche Google Maps'],
+  ].map(([t, href, n, name, text, price, art, go]) => `<a class="front b-${t}" href="${href}"><span class="awning" aria-hidden="true"></span><span class="front-body">
+    <span class="idx">(${n})</span><span class="front-name">${name}</span><span class="front-text">${text}</span>
+    <span class="front-foot"><span class="front-price"><small>dès</small>${price}</span>${croquis(art, { w: 140, cls: 'front-croq' })}</span><span class="front-go">${go} <span class="arr">→</span></span>
+  </span></a>`).join('\n  ')}
+</section>
 
-<section class="sec band"><div class="wrap">${carte()}</div></section>
+<section class="slate" id="carte"><div class="wrap">${carte()}</div></section>
 
 <section class="sec" id="pour-qui"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">Pour qui</p><h2>Les commerces qui font <span class="accent">la vie</span> d'un quartier.</h2></div>
+  <div class="sec-head rv"><div><p class="kicker">(03) Pour qui</p><h2>Les commerces qui font <span class="accent">la vie</span> d'un quartier.</h2></div>
   <p>Pas seulement les restaurants. Boulangeries, cafés, fleuristes, salons, boutiques de créateurs, caves, librairies, ateliers : si vos clients passent devant votre vitrine, vous êtes au bon endroit.</p></div>
-  <div class="cards">
-    <a class="card rv" href="/pour/restaurants-et-cafes/"><div class="card-img">${img('secteur-restaurants', { sizes: '(max-width:520px) 100vw, (max-width:1000px) 50vw, 25vw' })}</div><h3>Restaurants &amp; cafés</h3><p>Remplir la salle en semaine, pas seulement le samedi.</p></a>
-    <a class="card rv" href="/pour/boutiques-et-createurs/"><div class="card-img">${img('secteur-boutiques', { sizes: '(max-width:520px) 100vw, (max-width:1000px) 50vw, 25vw' })}</div><h3>Boutiques &amp; créateurs</h3><p>Montrer les nouveautés avant qu'elles partent.</p></a>
-    <a class="card rv" href="/pour/beaute-et-bien-etre/"><div class="card-img">${img('secteur-beaute', { sizes: '(max-width:520px) 100vw, (max-width:1000px) 50vw, 25vw' })}</div><h3>Beauté &amp; bien-être</h3><p>Un agenda plein et des avis qui rassurent.</p></a>
-    <a class="card rv" href="/pour/artisans-et-commerces-de-quartier/"><div class="card-img">${img('secteur-artisans', { sizes: '(max-width:520px) 100vw, (max-width:1000px) 50vw, 25vw' })}</div><h3>Artisans &amp; commerces</h3><p>Le savoir-faire, enfin visible depuis la rue d'à côté.</p></a>
-  </div>
+  <ul class="rows">
+  ${[
+    ['rouge', '/pour/restaurants-et-cafes/', 'Restaurants &amp; cafés', 'Remplir la salle en semaine, pas seulement le samedi.', 'serveur'],
+    ['bleu', '/pour/boutiques-et-createurs/', 'Boutiques &amp; créateurs', 'Montrer les nouveautés avant qu\'elles partent.', 'boutique'],
+    ['jaune', '/pour/beaute-et-bien-etre/', 'Beauté &amp; bien-être', 'Un agenda plein et des avis qui rassurent.', 'coiffeuse'],
+    ['rouge', '/pour/artisans-et-commerces-de-quartier/', 'Artisans &amp; commerces', 'Le savoir-faire, enfin visible depuis la rue d\'à côté.', 'fleuriste'],
+  ].map(([t, href, name, text, art], i) => `<li><a class="row b-${t}" href="${href}"><span class="idx">(0${i + 1})</span><span class="row-name">${name}</span><span class="row-text">${text}</span>${croquis(art, { w: 96, cls: 'row-croq' })}<span class="arr" aria-hidden="true">→</span></a></li>`).join('\n  ')}
+  </ul>
 </div></section>
 
-<div class="wrap rv"><div class="split-img wide vid-band" style="aspect-ratio:21/9;border-radius:28px">${img('bandeau-rue', { sizes: '100vw' })}<video autoplay muted loop playsinline preload="metadata" poster="/images/bandeau-rue.jpg" aria-hidden="true"><source src="/video/rue.webm" type="video/webm"><source src="/video/rue.mp4" type="video/mp4"></video></div></div>
+<section class="street" aria-label="Pourquoi Kramer Services">
+  <div class="street-media">${img('bandeau-rue', { sizes: '100vw', alt: '' })}<video autoplay muted loop playsinline preload="metadata" poster="/images/bandeau-rue.jpg" aria-hidden="true"><source src="/video/rue.webm" type="video/webm"><source src="/video/rue.mp4" type="video/mp4"></video></div>
+  <div class="wrap street-copy">
+    <p class="kicker">(04) Pourquoi Kramer Services</p>
+    <p class="manifesto rv">Les grandes plateformes vous louent un site à l'année. Moi, je vous <span class="accent">construis</span> une présence qui vous ressemble, et je vous la <span class="accent">laisse</span>.</p>
+    <p class="sign">Matteo Kramer, fondateur</p>
+  </div>
+</section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
-  <div class="sec-aside"><p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p>${croquis('cafe', { w: 150 })}</div></div>
+  <div class="sec-head rv"><div><p class="kicker">(05) Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>
+  <div class="sec-aside"><p>Pas de tunnel de vente ni de rendez-vous visio interminables. Je passe vous voir, on regarde ensemble ce qui existe, et je vous dis franchement ce qui vaut la peine.</p>${croquis('cafe', { w: 130 })}</div></div>
   <ol class="steps">
     <li class="rv"><h3>On se rencontre</h3><p>Vingt minutes dans votre commerce. Je regarde votre fiche Google, votre Instagram et votre vitrine.</p><span class="when">Gratuit</span></li>
     <li class="rv"><h3>Je vous propose</h3><p>Une proposition écrite, courte, avec un prix fixe tiré de la carte. Pas de surprise.</p><span class="when">Sous 48 h</span></li>
@@ -100,23 +120,17 @@ export function home() {
   </ol>
 </div></section>
 
-<section class="sec band"><div class="wrap">
+<section class="sec rule"><div class="wrap">
   <div class="case">
-    <div class="rv"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 60vw' })}</div></div>
-    <div class="rv"><p class="kicker">Réalisation</p><h3>Galerie Kramer, <span class="accent">Paris 10e</span></h3><p class="meta">Site internet · Instagram · Google Maps</p>
+    <div class="rv"><div class="browser"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 60vw' })}</div></div>
+    <div class="rv"><p class="kicker">(06) Réalisation</p><h3>Galerie Kramer, <span class="accent">Paris 10e</span></h3><p class="meta">Site internet · Instagram · Google Maps</p>
       <p>Une galerie d'art contemporain installée dans un appartement : un site sobre et rapide, bilingue, avec registre des expositions, fiche Google et compte Instagram tenus à jour à chaque vernissage.</p>
-      <a class="btn ghost" href="/realisations/galerie-kramer/">Voir le projet <span class="arr">→</span></a></div>
+      <a class="btn line" href="/realisations/galerie-kramer/">Voir le projet <span class="arr">→</span></a></div>
   </div>
 </div></section>
 
-<section class="sec dark"><div class="wrap">
-  <p class="kicker">Pourquoi Kramer Services</p>
-  <p class="manifesto rv">Les grandes plateformes vous louent un site à l'année. Moi, je vous <span class="accent">construis</span> une présence qui vous ressemble, et je vous la <span class="accent">laisse</span>.</p>
-  <p class="sign">Matteo Kramer, fondateur</p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head rv"><div><p class="kicker">Questions fréquentes</p><h2>Ce qu'on me demande <span class="accent">au comptoir</span>.</h2></div><p>Une autre question ? Écrivez-moi, je réponds sous 24 heures ouvrées.</p></div>
+<section class="sec rule"><div class="wrap">
+  <div class="sec-head rv"><div><p class="kicker">(07) Questions fréquentes</p><h2>Ce qu'on me demande <span class="accent">au comptoir</span>.</h2></div><p>Une autre question ? Écrivez-moi, je réponds sous 24 heures ouvrées.</p></div>
   ${faqHtml(HOME_FAQ)}
 </div></section>
 
@@ -132,9 +146,9 @@ ${ctaBand()}
 }
 
 // ---------- Service page helper ----------
-function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '', reads = null, art = '' }) {
+function service({ id, path, title, description, kicker, h1, lede, image, intro, includes, formulas = '', faq, serviceName, serviceType, price, extra = '', reads = null, art = '', tone = 'bleu', unit = '' }) {
   const body = `
-${phero({ crumbs: [[serviceName, path]], kicker, h1, lede, art: art ? croquis(art, { w: 220 }) : '', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn ghost" href="/tarifs/">Tous les tarifs</a></div>` })}
+${phero({ crumbs: [[serviceName, path]], kicker, h1, lede, tone, price: eur(price) + (unit ? `<small>${unit}</small>` : ''), art: art ? croquis(art, { w: 200 }) : '', extra: `<div class="btns" style="margin-top:28px"><a class="btn" href="/contact/">Prendre rendez-vous <span class="arr">→</span></a><a class="btn line" href="/tarifs/">Tous les tarifs</a></div>` })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
   <div class="split-img rv">${img(image, { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
   <div class="rv">${intro}<h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-top:28px">Ce qui est compris</h2>${ticks(includes)}</div>
@@ -149,7 +163,7 @@ ${reads ? readsHtml(reads) : ''}
 ${ctaBand()}`;
   return {
     path, html: page({
-      path, title, description, current: id, body, crumbs: [[serviceName, path]],
+      path, title, description, current: id, tone, body, crumbs: [[serviceName, path]],
       jsonld: [ORG, {
         '@context': 'https://schema.org', '@type': 'Service', name: serviceName, serviceType, provider: { '@id': SITE + '/#business' },
         areaServed: { '@type': 'City', name: 'Paris' }, url: SITE + path,
@@ -172,19 +186,19 @@ export function instagram() {
   <div class="sec-head rv"><div><p class="kicker">Formules</p><h2>Choisissez <span class="accent">votre rythme</span>.</h2></div><p>Tout commence par la mise en place. Ensuite, vous pouvez continuer seul avec les modèles, ou me confier la suite au mois.</p></div>
   <div class="plans">
     <div class="plan rv"><h3>Mise en place</h3><p class="for">Une fois, pour repartir sur de bonnes bases.</p><p class="price">${eur(P.igSetup)}</p><p class="for">paiement unique</p>
-      ${ticks(['Audit et nettoyage du profil', 'Bio, lien, boutons de contact', 'Couvertures des stories à la une', 'Séance photo chez vous', 'Neuf publications de lancement', 'Modèles Canva réutilisables', 'Une heure de formation'])}<a class="btn ghost" href="/contact/">Démarrer</a></div>
+      ${ticks(['Audit et nettoyage du profil', 'Bio, lien, boutons de contact', 'Couvertures des stories à la une', 'Séance photo chez vous', 'Neuf publications de lancement', 'Modèles Canva réutilisables', 'Une heure de formation'])}<a class="btn line" href="/contact/">Démarrer</a></div>
     <div class="plan feat rv"><span class="tag">Le plus choisi</span><h3>Essentiel</h3><p class="for">Une présence régulière, sans y penser.</p><p class="price">${eur(P.igEssentiel)}<small>/mois</small></p><p class="for">sans engagement</p>
       ${ticks(['Huit publications par mois', 'Stories chaque semaine', 'Légendes et hashtags locaux', 'Calendrier validé avec vous', 'Point mensuel de 30 minutes'])}<a class="btn" href="/contact/">Choisir Essentiel</a></div>
     <div class="plan rv"><h3>Plus</h3><p class="for">Pour les commerces qui vivent de l'image.</p><p class="price">${eur(P.igPlus)}<small>/mois</small></p><p class="for">sans engagement</p>
-      ${ticks(['Douze publications dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn ghost" href="/contact/">Choisir Plus</a></div>
+      ${ticks(['Douze publications dont des reels', 'Une séance photo par mois', 'Stories plusieurs fois par semaine', 'Réponses aux commentaires', 'Bilan chiffré chaque mois'])}<a class="btn line" href="/contact/">Choisir Plus</a></div>
   </div>
 </div></section>`;
   const extra = `<section class="sec"><div class="wrap"><div class="split rev">
-  <div class="rv">${phone({ tags: false })}</div>
+  <figure class="rv feed-example"><div class="feed-grid">${Array.from({ length: 9 }, (_, i) => img('feed-0' + (i + 1), { sizes: '(max-width:860px) 33vw, 16vw' })).join('')}</div><figcaption>Exemple : compte imaginé pour une boulangerie du 11e, pas un client réel.</figcaption></figure>
   <div class="rv"><p class="kicker">Exemple</p><h2 class="h2">Une grille qui <span class="accent">donne faim</span>.</h2><p class="lead">Un compte Instagram de commerce n'a pas besoin de danser sur des tendances. Il doit répondre à trois questions en deux secondes : qu'est-ce que vous vendez, est-ce que c'est beau, et quand est-ce ouvert.</p><p>Bio claire avec l'adresse et les horaires, stories à la une pour les questions pratiques, et une grille cohérente qui donne envie de passer. C'est la base que je mets en place, puis que je fais vivre.</p></div>
 </div></div></section>`;
   return service({
-    id: 'instagram', art: 'telephone', path: '/instagram/', serviceName: 'Gestion Instagram', serviceType: 'Gestion de réseaux sociaux', price: P.igEssentiel,
+    id: 'instagram', art: 'telephone', tone: 'rouge', unit: '/mois', path: '/instagram/', serviceName: 'Gestion Instagram', serviceType: 'Gestion de réseaux sociaux', price: P.igEssentiel,
     title: 'Community manager à Paris pour commerces · Instagram',
     description: `Community manager pour commerces parisiens : photos sur place, posts, stories et reels. Mise en place dès ${eur(P.igSetup)}, gestion dès ${eur(P.igEssentiel)}/mois, sans engagement.`,
     kicker: 'Gestion Instagram · Paris', h1: 'Community manager à Paris : un Instagram qui <span class="accent">fait venir</span> des clients.',
@@ -209,10 +223,10 @@ export function siteInternet() {
   <div class="rv"><p class="kicker">Ce qui change tout</p><h2 class="h2">Rapide, <span class="accent">sans abonnement</span>, à vous.</h2>
     <p class="lead">Un site de commerce se consulte debout, sur un téléphone, souvent avec une mauvaise connexion. Je construis des sites légers qui s'affichent en moins d'une seconde.</p>
     ${ticks(['Le nom de domaine est enregistré à votre nom', 'Aucun engagement de durée, aucun site loué', 'Pas de bandeau cookies : pas de traceurs publicitaires', 'Mentions légales et confidentialité rédigées', `Entretien optionnel à ${eur(P.siteMonthly)}/mois : horaires, menu, vérifications`])}</div>
-  <div class="rv"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><p class="hero-note">Exemple réel : <a href="/realisations/galerie-kramer/">le site de la galerie Kramer</a>.</p></div>
+  <div class="rv"><div class="browser"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><p class="hero-note">Exemple réel : <a href="/realisations/galerie-kramer/">le site de la galerie Kramer</a>.</p></div>
 </div></div></section>`;
   return service({
-    id: 'site', art: 'ordinateur', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
+    id: 'site', art: 'ordinateur', tone: 'bleu', path: '/site-internet/', serviceName: 'Site internet vitrine', serviceType: 'Création de site internet', price: P.site,
     title: `Création site internet à Paris pour commerces · dès ${eur(P.site)}`,
     description: `Site internet vitrine pour commerces et artisans à Paris : rapide, élégant, à votre nom. Dès ${eur(P.site)}, sans abonnement, mentions légales incluses.`,
     kicker: 'Site internet · Paris', h1: 'Création de site internet à Paris : un site vitrine <span class="accent">qui vous ressemble</span>.',
@@ -243,7 +257,7 @@ export function googleMaps() {
   <p>Ce qui compte : une fiche complète et active, des avis récents avec réponses, le même nom, la même adresse et le même téléphone partout, et un site qui parle de votre quartier. Je relie les trois, et votre <a href="/site-internet/">site internet</a> renvoie vers la fiche.</p></div></div>
 </div></section>`;
   return service({
-    id: 'maps', art: 'epingle', path: '/google-maps/', serviceName: 'Fiche Google Maps', serviceType: 'Optimisation de fiche Google Business Profile', price: P.maps,
+    id: 'maps', art: 'epingle', tone: 'jaune', path: '/google-maps/', serviceName: 'Fiche Google Maps', serviceType: 'Optimisation de fiche Google Business Profile', price: P.maps,
     title: `Création fiche Google My Business à Paris · dès ${eur(P.maps)}`,
     description: `Création, reprise et optimisation de votre fiche Google Maps (Google Business Profile) à Paris : photos, horaires, catégories, avis. Dès ${eur(P.maps)}.`,
     kicker: 'Google Maps · Paris', h1: 'Votre fiche Google My Business : être trouvé <span class="accent">à deux rues</span> de chez vous.',
@@ -263,13 +277,13 @@ export function tarifs() {
     ['Y a-t-il des frais cachés ?', 'Non. Les seuls frais extérieurs possibles sont le nom de domaine (une quinzaine d\'euros par an, à votre nom) et, si vous en voulez, un budget de publicité payé directement à Meta ou Google.'],
   ];
   const body = `
-${phero({ crumbs: [['Tarifs', '/tarifs/']], art: croquis('boulanger', { w: 190 }), kicker: 'Tarifs', h1: 'Des prix <span class="accent">affichés</span>, comme au restaurant.', lede: 'La plupart des agences ne publient pas leurs prix. Moi si : vous savez ce que vous payez avant même de m\'appeler. Pas d\'engagement, pas de frais cachés.' })}
-<section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">${carte()}</div></section>
+${phero({ crumbs: [['Tarifs', '/tarifs/']], tone: 'ink', art: croquis('boulanger', { w: 180 }), kicker: 'Tarifs', h1: 'Des prix <span class="accent">affichés</span>, comme au restaurant.', lede: 'La plupart des agences ne publient pas leurs prix. Moi si : vous savez ce que vous payez avant même de m\'appeler. Pas d\'engagement, pas de frais cachés.' })}
+<section class="slate slate-join"><div class="wrap">${carte()}</div></section>
 <section class="sec band" id="pack"><div class="wrap"><div class="split">
   <div class="rv"><p class="kicker">Pack Lancement</p><h2 class="h2">Tout pour exister en ligne, <span class="accent">en une fois</span>.</h2>
   <p class="lead">Fiche Google Maps, mise en place Instagram et site vitrine, réalisés ensemble à partir d'une seule séance photo. C'est plus cohérent, plus rapide, et moins cher que séparément.</p>
   ${ticks([`Fiche Google Maps complète (${eur(P.maps)})`, `Instagram, mise en place (${eur(P.igSetup)})`, `Site internet vitrine (${eur(P.site)})`, 'Une seule séance photo pour les trois', `Soit ${eur(P.maps + P.igSetup + P.site)} séparément`])}
-  <p class="price" style="font-family:var(--serif);font-size:56px;line-height:1;margin:8px 0 20px">${eur(P.pack)}</p>
+  <p class="big-price">${eur(P.pack)}</p>
   <a class="btn" href="/contact/">Demander le Pack Lancement <span class="arr">→</span></a></div>
   <div class="split-img rv">${img('secteur-artisans', { sizes: '(max-width:860px) 100vw, 50vw' })}</div>
 </div></div></section>
@@ -280,7 +294,7 @@ ${phero({ crumbs: [['Tarifs', '/tarifs/']], art: croquis('boulanger', { w: 190 }
 ${ctaBand()}`;
   return {
     path: '/tarifs/', html: page({
-      path: '/tarifs/', current: 'tarifs', crumbs: [['Tarifs', '/tarifs/']],
+      path: '/tarifs/', current: 'tarifs', tone: 'jaune', crumbs: [['Tarifs', '/tarifs/']],
       title: 'Tarifs Instagram, site vitrine et Google Maps · Paris',
       description: `Tous les prix publiés : fiche Google Maps dès ${eur(P.maps)}, Instagram dès ${eur(P.igEssentiel)}/mois, site vitrine dès ${eur(P.site)}, Pack Lancement ${eur(P.pack)}. Sans engagement.`,
       body, jsonld: [ORG, faqLd(faq), {
@@ -297,8 +311,8 @@ export function realisations() {
 ${phero({ crumbs: [['Réalisations', '/realisations/']], kicker: 'Réalisations', h1: 'Le travail, <span class="accent">en vrai</span>.', lede: 'Kramer Services démarre. Voici le premier projet, mené de bout en bout, et bientôt ceux des premiers commerces du quartier.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
   <a class="case rv" href="/realisations/galerie-kramer/" style="text-decoration:none">
-    <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div>${img('realisation-kramer-paris', { eager: true, sizes: '(max-width:860px) 100vw, 60vw' })}</div>
-    <div><p class="kicker">Paris 10e · Galerie d'art</p><h3>Galerie Kramer</h3><p class="meta">Site internet · Instagram · Google Maps</p><p>Un site bilingue au design affirmé, un registre des expositions, une fiche Google et un compte Instagram tenus à jour à chaque vernissage.</p><span class="btn ghost">Voir le projet <span class="arr">→</span></span></div>
+    <div class="browser"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { eager: true, sizes: '(max-width:860px) 100vw, 60vw' })}</div>
+    <div><p class="kicker">Paris 10e · Galerie d'art</p><h3>Galerie Kramer</h3><p class="meta">Site internet · Instagram · Google Maps</p><p>Un site bilingue au design affirmé, un registre des expositions, une fiche Google et un compte Instagram tenus à jour à chaque vernissage.</p><span class="btn line">Voir le projet <span class="arr">→</span></span></div>
   </a>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="split">
@@ -329,7 +343,7 @@ export function caseKramer() {
   const body = `
 ${phero({ crumbs: [['Réalisations', '/realisations/'], ['Galerie Kramer', p]], kicker: 'Paris 10e · Galerie d\'art contemporain', h1: 'Galerie Kramer : <span class="accent">un lieu discret</span>, une présence claire.', lede: 'Une galerie installée dans un appartement du boulevard de Magenta, ouverte sur rendez-vous. Le défi : être trouvée, comprise et visitée, sans vitrine sur rue.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="browser rv"><div class="browser-bar"><i></i><i></i><i></i><span>kramer.paris</span></div>${img('realisation-kramer-paris', { eager: true, sizes: '100vw' })}</div>
+  <div class="browser rv"><div class="browser-bar"><span>kramer.paris</span></div>${img('realisation-kramer-paris', { eager: true, sizes: '100vw' })}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="split">
   <div class="rv prose" style="max-width:none">
@@ -357,7 +371,7 @@ export function aPropos() {
   const body = `
 ${phero({ crumbs: [['À propos', '/a-propos/']], kicker: 'À propos', h1: 'Un interlocuteur, <span class="accent">pas une plateforme</span>.', lede: 'Je m\'appelle Matteo Kramer. Je vis et je travaille à Paris, où je dirige aussi une galerie d\'art contemporain dans le 10e.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split">
-  <div class="split-img rv">${img('apropos-matteo', { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
+  <div class="split-img natural rv">${img('apropos-matteo', { eager: true, sizes: '(max-width:860px) 100vw, 50vw' })}</div>
   <div class="rv prose" style="max-width:none">
     <p class="lead">J'ai créé Kramer Services après avoir construit la présence en ligne de ma propre galerie : le site, la fiche Google, le compte Instagram, les formulaires, le référencement. J'ai vu ce que ça change quand c'est bien fait, et combien c'est difficile à faire seul, entre deux clients.</p>
     <p>Autour de moi, des commerçants formidables ont une fiche Google à moitié vide, un compte Instagram abandonné depuis 2022, ou un site loué à l'année qu'ils n'osent plus toucher. Ce n'est pas un manque d'envie, c'est un manque de temps.</p>
@@ -368,7 +382,7 @@ ${phero({ crumbs: [['À propos', '/a-propos/']], kicker: 'À propos', h1: 'Un in
 </div></div></section>
 <section class="sec band"><div class="wrap"><div class="split rev">
   <div class="split-img wide rv">${img('methode-rencontre', { sizes: '(max-width:860px) 100vw, 50vw' })}</div>
-  <div class="rv"><p class="kicker">English spoken</p><h2 class="h2">Also <span class="accent">in English</span>.</h2><p class="lead">Running a shop in Paris and more comfortable in English? I work in French and English, and can write your Instagram and website in both.</p><a class="btn ghost" href="/contact/">Get in touch <span class="arr">→</span></a></div>
+  <div class="rv"><p class="kicker">English spoken</p><h2 class="h2">Also <span class="accent">in English</span>.</h2><p class="lead">Running a shop in Paris and more comfortable in English? I work in French and English, and can write your Instagram and website in both.</p><a class="btn line" href="/contact/">Get in touch <span class="arr">→</span></a></div>
 </div></div></section>
 ${ctaBand()}`;
   return { path: '/a-propos/', html: page({ path: '/a-propos/', current: 'a-propos', crumbs: [['À propos', '/a-propos/']], title: 'À propos · Matteo Kramer, Kramer Services, Paris', description: 'Matteo Kramer, fondateur de Kramer Services : Instagram, sites internet et fiches Google Maps pour les commerces de quartier à Paris.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE + '/a-propos/', about: { '@id': SITE + '/#business' }, mainEntity: { '@id': SITE + '/a-propos/#matteo' } },
@@ -378,7 +392,7 @@ ${ctaBand()}`;
 export function contact() {
   const chip = v => `<label class="chip"><input type="checkbox" value="${v}"><span>${v}</span></label>`;
   const body = `
-${phero({ crumbs: [['Contact', '/contact/']], art: croquis('commerce', { w: 260, blob: true }), kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
+${phero({ crumbs: [['Contact', '/contact/']], tone: 'rouge', art: croquis('commerce', { w: 240 }), extra: PHONE ? `<a class="phero-tel" href="tel:${PHONE}">${PHONE_DISPLAY}</a>` : '', kicker: 'Contact', h1: 'Prenons <span class="accent">un café</span>, chez vous.', lede: 'Dites-moi quelques mots sur votre commerce. Je vous réponds sous 24 heures ouvrées pour fixer un premier rendez-vous de vingt minutes, gratuit et sans engagement.' })}
 <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="split" style="align-items:start">
   <form class="form rv" id="demande">
     <fieldset><legend>Ce qui vous intéresse</legend><div class="chips">${['Instagram', 'Site internet', 'Google Maps', 'Pack Lancement', 'Je ne sais pas encore'].map(chip).join('')}</div></fieldset>
@@ -404,5 +418,5 @@ ${phero({ crumbs: [['Contact', '/contact/']], art: croquis('commerce', { w: 260,
   <p>Je me déplace dans tout Paris pour le premier rendez-vous et pour les séances photo, ainsi qu'en petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne).</p></div>
   <ul class="zones rv">${ARRONDISSEMENTS.map(([n], i) => `<li><b>${n}</b>${QUARTIERS_PAR_ARR[i]}</li>`).join('')}</ul>
 </div></section>`;
-  return { path: '/contact/', html: page({ path: '/contact/', current: 'contact', crumbs: [['Contact', '/contact/']], title: 'Contact · rendez-vous gratuit · Kramer Services Paris', description: 'Prenez rendez-vous avec Kramer Services : premier échange gratuit de vingt minutes dans votre commerce, partout à Paris. Réponse sous 24 h ouvrées.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE + '/contact/', about: { '@id': SITE + '/#business' } }] }) };
+  return { path: '/contact/', html: page({ path: '/contact/', current: 'contact', tone: 'rouge', crumbs: [['Contact', '/contact/']], title: 'Contact · rendez-vous gratuit · Kramer Services Paris', description: 'Prenez rendez-vous avec Kramer Services : premier échange gratuit de vingt minutes dans votre commerce, partout à Paris. Réponse sous 24 h ouvrées.', body, jsonld: [ORG, { '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE + '/contact/', about: { '@id': SITE + '/#business' } }] }) };
 }
