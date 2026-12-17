@@ -81,7 +81,7 @@ export function home() {
   </div>
 </div></section>
 
-<div class="wrap rv"><div class="split-img wide" style="aspect-ratio:21/9;border-radius:28px">${img('bandeau-rue', { sizes: '100vw' })}</div></div>
+<div class="wrap rv"><div class="split-img wide vid-band" style="aspect-ratio:21/9;border-radius:28px">${img('bandeau-rue', { sizes: '100vw' })}<video autoplay muted loop playsinline preload="metadata" poster="/images/bandeau-rue.jpg" aria-hidden="true"><source src="/video/rue.webm" type="video/webm"><source src="/video/rue.mp4" type="video/mp4"></video></div></div>
 
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><div><p class="kicker">Comment ça se passe</p><h2>Simple, <span class="accent">en personne</span>, sans jargon.</h2></div>

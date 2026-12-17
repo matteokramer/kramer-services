@@ -181,7 +181,7 @@ ${phero({ crumbs: [['Mentions légales', '/mentions-legales/']], h1: 'Mentions l
 <h2>Directeur de la publication</h2><p>${LEGAL.owner}</p>
 <h2>Hébergeur</h2><p>GitHub Pages, GitHub, Inc.<br>88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis<br>support.github.com</p>
 <h2>Propriété intellectuelle</h2>
-<p>Les textes, la mise en page et l'identité visuelle de ce site sont la propriété de ${NAME}. Les réalisations présentées sont reproduites avec l'accord de leurs propriétaires. Certaines images d'ambiance ont été créées à l'aide d'outils d'intelligence artificielle (Adobe Firefly) ; elles illustrent des situations types et ne représentent ni des clients ni des lieux réels. Toute reproduction sans autorisation est interdite.</p>
+<p>Les textes, la mise en page et l'identité visuelle de ce site sont la propriété de ${NAME}. Les réalisations présentées sont reproduites avec l'accord de leurs propriétaires. Certaines images d'ambiance ont été créées à l'aide d'outils d'intelligence artificielle (Adobe Firefly) ; elles illustrent des situations types et ne représentent ni des clients ni des lieux réels. La vidéo d'ambiance de la page d'accueil a, elle aussi, été générée par intelligence artificielle avec Adobe Firefly. Toute reproduction sans autorisation est interdite.</p>
 <h2>Polices de caractères</h2><p>Fraunces (The Fraunces Project Authors) et Inter (The Inter Project Authors), sous licence SIL Open Font License 1.1, hébergées sur ce site.</p>
 <h2>Données personnelles et cookies</h2><p>Voir la page <a href="/confidentialite/">Confidentialité</a>.</p>
 </div></div></section>`;
