@@ -1,5 +1,5 @@
 import { page, img, phero, faqHtml, faqLd, ticks, ctaBand, croquis, ORG, ARRONDISSEMENTS, ROOT } from './layout.mjs';
-import { PRICES as P, eur, SITE, PHONE, PHONE_DISPLAY } from './config.mjs';
+import { PRICES as P, eur, SITE, PHONE, PHONE_DISPLAY, INSTAGRAM } from './config.mjs';
 import { readsHtml } from './pages-more.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -409,6 +409,7 @@ ${phero({ crumbs: [['Contact', '/contact/']], tone: 'rouge', art: croquis('comme
   <div class="contact-ways rv">
     <a class="way" data-mail href="#"><span class="ico">@</span><span><b>Par e-mail</b><span data-mail-text>contact [at] kramer.services</span></span></a>
     ${PHONE ? `<a class="way" href="tel:${PHONE}"><span class="ico">☎</span><span><b>Par téléphone</b><span>${PHONE_DISPLAY}</span></span></a><a class="way" href="https://wa.me/${PHONE.replace(/\D/g, '')}"><span class="ico">w</span><span><b>Sur WhatsApp</b><span>Réponse rapide</span></span></a>` : ''}
+    ${INSTAGRAM ? `<a class="way" href="https://www.instagram.com/${INSTAGRAM}/" rel="me"><span class="ico">ig</span><span><b>Sur Instagram</b><span>@${INSTAGRAM}</span></span></a>` : ''}
     <div class="way"><span class="ico">⌖</span><span><b>Je viens chez vous</b><span>Partout dans Paris et en petite couronne, du lundi au samedi.</span></span></div>
     <div class="way"><span class="ico">✦</span><span><b>Premier rendez-vous offert</b><span>Vingt minutes, trois idées concrètes, aucune obligation.</span></span></div>
   </div>

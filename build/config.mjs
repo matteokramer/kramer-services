@@ -8,7 +8,7 @@ export const EMAIL_USER = 'contact';
 export const EMAIL_DOMAIN = 'kramer.services';
 export const PHONE = '+33759359582';  // E.164 — turns on the call + WhatsApp buttons
 export const PHONE_DISPLAY = PHONE ? PHONE.replace(/^\+33/, '0').replace(/(\d)(?=(\d{2})+$)/g, '$1 ') : null; // 07 59 35 95 82
-export const INSTAGRAM = null;        // e.g. 'kramer.services' — adds the Instagram link
+export const INSTAGRAM = 'kramer.services';        // e.g. 'kramer.services' — adds the Instagram link
 export const AREA = 'Paris et petite couronne';
 
 // Legal identity (same EI as the gallery, Kramer Services is a trade name)
