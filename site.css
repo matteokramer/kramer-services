@@ -553,14 +553,7 @@ h3,h4{letter-spacing:-.02em;line-height:1.15}
 .street-copy{z-index:1}
 .phero-tel{color:var(--accent)}
 
-/* v4.1: the hand only where it is personal (wordmark, La carte, portrait caption, signature) */
-.marquee{font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:0;line-height:1.5;white-space:normal;padding:16px 0;overflow:visible}
-.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut);animation:none!important}
-.marquee span{margin:0}
-.marquee span::after{width:5px;height:5px;margin:0 14px;vertical-align:.2em}
-.marquee span:last-child::after{display:none}
-.steps li::before{font-family:var(--sans);font-weight:600;color:var(--ink);letter-spacing:-.04em;font-size:clamp(40px,4vw,64px);line-height:.9}
-.brand{font-size:34px;-webkit-text-stroke:.45px currentColor}
+/* v4.1: bigger wordmark, balanced hero (the handwritten neighbourhood band and step numbers stay, Matteo prefers them) */.brand{font-size:34px;-webkit-text-stroke:.45px currentColor}
 @media(max-width:600px){.brand{font-size:30px}}
 .hero-row{align-items:center}
 .hero-text{padding-top:0;padding-bottom:0}
